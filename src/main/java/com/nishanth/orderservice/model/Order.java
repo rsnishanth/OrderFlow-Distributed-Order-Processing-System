@@ -41,16 +41,21 @@ public class Order {
     @Column(nullable = false)
     private OrderStatus status = OrderStatus.PENDING;
 
+    @NotBlank(message = "Idempotency key is required")
+    @Column(name = "idempotency_key", nullable = false, unique = true, updatable = false)
+    private String idempotencyKey;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     public Order() {
     }
 
-    public Order(String customerId, String productId, int quantity) {
+    public Order(String customerId, String productId, int quantity, String idempotencyKey) {
         this.customerId = customerId;
         this.productId = productId;
         this.quantity = quantity;
+        this.idempotencyKey = idempotencyKey;
         this.status = OrderStatus.PENDING;
     }
 
@@ -66,10 +71,6 @@ public class Order {
 
     public UUID getId() {
         return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
     }
 
     public String getCustomerId() {
@@ -102,6 +103,14 @@ public class Order {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public String getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public void setIdempotencyKey(String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
     }
 
     public Instant getCreatedAt() {
