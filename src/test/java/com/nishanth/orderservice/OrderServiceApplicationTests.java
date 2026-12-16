@@ -1,5 +1,6 @@
 package com.nishanth.orderservice;
 
+import com.nishanth.orderservice.event.OrderEventProducer;
 import com.nishanth.orderservice.repository.InventoryRepository;
 import com.nishanth.orderservice.repository.OrderRepository;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,9 @@ class OrderServiceApplicationTests {
 
     @MockitoBean
     private InventoryRepository inventoryRepository;
+
+    @MockitoBean
+    private OrderEventProducer orderEventProducer;
 
     @Test
     void contextLoads() {

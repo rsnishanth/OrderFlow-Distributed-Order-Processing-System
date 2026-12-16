@@ -2,6 +2,7 @@ package com.nishanth.orderservice.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.nishanth.orderservice.event.OrderEventProducer;
 import com.nishanth.orderservice.model.Inventory;
 import com.nishanth.orderservice.repository.InventoryRepository;
 import java.util.TimeZone;
@@ -15,8 +16,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-@SpringBootTest(properties = "spring.autoconfigure.exclude=")
+@SpringBootTest(properties = "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration")
 class InventoryConcurrencyTest {
 
     private static final String PRODUCT_ID = "p-last";
@@ -30,6 +32,9 @@ class InventoryConcurrencyTest {
 
     @Autowired
     private InventoryRepository inventoryRepository;
+
+    @MockitoBean
+    private OrderEventProducer orderEventProducer;
 
     @BeforeEach
     void setUp() {

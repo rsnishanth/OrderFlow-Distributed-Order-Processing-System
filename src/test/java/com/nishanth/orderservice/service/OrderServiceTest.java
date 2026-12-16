@@ -9,6 +9,8 @@ import static org.mockito.Mockito.when;
 
 import com.nishanth.orderservice.dto.CreateOrderRequest;
 import com.nishanth.orderservice.dto.OrderResponse;
+import com.nishanth.orderservice.event.OrderCreatedEvent;
+import com.nishanth.orderservice.event.OrderEventProducer;
 import com.nishanth.orderservice.exception.OrderNotFoundException;
 import com.nishanth.orderservice.model.Order;
 import com.nishanth.orderservice.model.OrderStatus;
@@ -29,6 +31,9 @@ class OrderServiceTest {
 
     @Mock
     private OrderRepository orderRepository;
+
+    @Mock
+    private OrderEventProducer orderEventProducer;
 
     @InjectMocks
     private OrderService orderService;
@@ -57,6 +62,14 @@ class OrderServiceTest {
         assertThat(savedEntity.getIdempotencyKey()).isEqualTo(idempotencyKey);
         assertThat(savedEntity.getStatus()).isEqualTo(OrderStatus.PENDING);
 
+        ArgumentCaptor<OrderCreatedEvent> eventCaptor = ArgumentCaptor.forClass(OrderCreatedEvent.class);
+        verify(orderEventProducer).publishOrderCreated(eventCaptor.capture());
+        OrderCreatedEvent publishedEvent = eventCaptor.getValue();
+        assertThat(publishedEvent.orderId()).isEqualTo(generatedId);
+        assertThat(publishedEvent.productId()).isEqualTo("prod-1");
+        assertThat(publishedEvent.quantity()).isEqualTo(4);
+        assertThat(publishedEvent.idempotencyKey()).isEqualTo(idempotencyKey);
+
         assertThat(result.created()).isTrue();
         OrderResponse response = result.order();
         assertThat(response.id()).isEqualTo(generatedId);
@@ -79,6 +92,7 @@ class OrderServiceTest {
         OrderService.CreateOrderResult result = orderService.createOrder(request, idempotencyKey);
 
         verify(orderRepository, never()).save(any(Order.class));
+        verify(orderEventProducer, never()).publishOrderCreated(any(OrderCreatedEvent.class));
         assertThat(result.created()).isFalse();
         assertThat(result.order().id()).isEqualTo(existingId);
         assertThat(result.order().customerId()).isEqualTo("cust-1");
@@ -103,6 +117,7 @@ class OrderServiceTest {
         CreateOrderRequest request = new CreateOrderRequest("cust-1", "prod-1", 4);
         OrderService.CreateOrderResult result = orderService.createOrder(request, idempotencyKey);
 
+        verify(orderEventProducer, never()).publishOrderCreated(any(OrderCreatedEvent.class));
         assertThat(result.created()).isFalse();
         assertThat(result.order().id()).isEqualTo(existingId);
     }
