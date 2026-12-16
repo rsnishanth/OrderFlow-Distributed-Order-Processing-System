@@ -1,6 +1,8 @@
 package com.nishanth.orderservice.controller;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -42,11 +44,13 @@ class OrderControllerTest {
         UUID orderId = UUID.randomUUID();
         Instant now = Instant.now();
         OrderResponse response = new OrderResponse(orderId, "cust-123", "prod-456", 2, OrderStatus.PENDING, now);
-        when(orderService.createOrder(any(CreateOrderRequest.class))).thenReturn(response);
+        when(orderService.createOrder(any(CreateOrderRequest.class), eq("idem-key-1")))
+                .thenReturn(new OrderService.CreateOrderResult(response, true));
 
         CreateOrderRequest request = new CreateOrderRequest("cust-123", "prod-456", 2);
 
         mockMvc.perform(post("/api/orders")
+                        .header("Idempotency-Key", "idem-key-1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
@@ -59,10 +63,66 @@ class OrderControllerTest {
     }
 
     @Test
+    void createOrder_withDuplicateKey_returns200WithExistingOrderResponse() throws Exception {
+        UUID orderId = UUID.randomUUID();
+        Instant now = Instant.now();
+        OrderResponse response = new OrderResponse(orderId, "cust-123", "prod-456", 2, OrderStatus.PENDING, now);
+        when(orderService.createOrder(any(CreateOrderRequest.class), eq("idem-key-dup")))
+                .thenReturn(new OrderService.CreateOrderResult(response, false));
+
+        CreateOrderRequest request = new CreateOrderRequest("cust-123", "prod-456", 2);
+
+        mockMvc.perform(post("/api/orders")
+                        .header("Idempotency-Key", "idem-key-dup")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(orderId.toString()))
+                .andExpect(jsonPath("$.customerId").value("cust-123"))
+                .andExpect(jsonPath("$.productId").value("prod-456"))
+                .andExpect(jsonPath("$.quantity").value(2))
+                .andExpect(jsonPath("$.status").value("PENDING"));
+    }
+
+    @Test
+    void createOrder_withMissingIdempotencyKeyHeader_returns400WithJsonError() throws Exception {
+        CreateOrderRequest request = new CreateOrderRequest("cust-123", "prod-456", 2);
+
+        mockMvc.perform(post("/api/orders")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.error").value("Bad Request"))
+                .andExpect(jsonPath("$.message").value("Required header 'Idempotency-Key' is missing"))
+                .andExpect(jsonPath("$.path").value("/api/orders"));
+
+        verifyNoInteractions(orderService);
+    }
+
+    @Test
+    void createOrder_withBlankIdempotencyKeyHeader_returns400WithJsonError() throws Exception {
+        CreateOrderRequest request = new CreateOrderRequest("cust-123", "prod-456", 2);
+
+        mockMvc.perform(post("/api/orders")
+                        .header("Idempotency-Key", "   ")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.error").value("Bad Request"))
+                .andExpect(jsonPath("$.message").value("Idempotency-Key header must not be blank"))
+                .andExpect(jsonPath("$.path").value("/api/orders"));
+
+        verifyNoInteractions(orderService);
+    }
+
+    @Test
     void createOrder_withInvalidRequest_returns400WithFieldErrors() throws Exception {
         CreateOrderRequest invalidRequest = new CreateOrderRequest("", "   ", 0);
 
         mockMvc.perform(post("/api/orders")
+                        .header("Idempotency-Key", "idem-key-invalid")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(invalidRequest)))
                 .andExpect(status().isBadRequest())
