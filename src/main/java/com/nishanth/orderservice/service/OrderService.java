@@ -2,6 +2,8 @@ package com.nishanth.orderservice.service;
 
 import com.nishanth.orderservice.dto.CreateOrderRequest;
 import com.nishanth.orderservice.dto.OrderResponse;
+import com.nishanth.orderservice.event.OrderCreatedEvent;
+import com.nishanth.orderservice.event.OrderEventProducer;
 import com.nishanth.orderservice.exception.OrderNotFoundException;
 import com.nishanth.orderservice.model.Order;
 import com.nishanth.orderservice.model.OrderStatus;
@@ -19,9 +21,11 @@ public class OrderService {
     }
 
     private final OrderRepository orderRepository;
+    private final OrderEventProducer orderEventProducer;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository, OrderEventProducer orderEventProducer) {
         this.orderRepository = orderRepository;
+        this.orderEventProducer = orderEventProducer;
     }
 
     public CreateOrderResult createOrder(CreateOrderRequest request, String idempotencyKey) {
@@ -43,14 +47,22 @@ public class OrderService {
         );
         order.setStatus(OrderStatus.PENDING);
 
+        Order savedOrder;
         try {
-            Order savedOrder = orderRepository.save(order);
-            return new CreateOrderResult(OrderResponse.from(savedOrder), true);
+            savedOrder = orderRepository.save(order);
         } catch (DataIntegrityViolationException ex) {
             Order reloadedOrder = orderRepository.findByIdempotencyKey(normalizedKey)
                     .orElseThrow(() -> ex);
             return new CreateOrderResult(OrderResponse.from(reloadedOrder), false);
         }
+
+        orderEventProducer.publishOrderCreated(new OrderCreatedEvent(
+                savedOrder.getId(),
+                savedOrder.getProductId(),
+                savedOrder.getQuantity(),
+                savedOrder.getIdempotencyKey()
+        ));
+        return new CreateOrderResult(OrderResponse.from(savedOrder), true);
     }
 
     @Transactional(readOnly = true)

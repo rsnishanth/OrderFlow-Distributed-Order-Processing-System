@@ -1,0 +1,36 @@
+package com.nishanth.orderservice.event;
+
+import com.nishanth.orderservice.service.InventoryService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Component;
+
+@Component
+public class InventoryEventListener {
+
+    private static final Logger log = LoggerFactory.getLogger(InventoryEventListener.class);
+
+    private final InventoryService inventoryService;
+
+    public InventoryEventListener(InventoryService inventoryService) {
+        this.inventoryService = inventoryService;
+    }
+
+    @KafkaListener(
+            topics = "${app.kafka.topics.order-created}",
+            groupId = "${spring.kafka.consumer.group-id}"
+    )
+    public void handleOrderCreated(OrderCreatedEvent event) {
+        log.info("Received OrderCreatedEvent for orderId={}, productId={}, quantity={}, idempotencyKey={}",
+                event.orderId(), event.productId(), event.quantity(), event.idempotencyKey());
+        try {
+            inventoryService.reserve(event.productId(), event.quantity());
+            log.info("Reserved inventory for orderId={}, productId={}, quantity={}",
+                    event.orderId(), event.productId(), event.quantity());
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            log.warn("Inventory reservation failed for orderId={}, productId={}, quantity={}: {}",
+                    event.orderId(), event.productId(), event.quantity(), ex.getMessage());
+        }
+    }
+}
