@@ -2,9 +2,7 @@ package com.nishanth.orderservice.event;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.doAnswer;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -141,16 +139,19 @@ class KafkaDltIntegrationTest {
         awaitListenerPartitionAssignment(POLL_TIMEOUT);
 
         doAnswer(invocation -> {
-            String productId = invocation.getArgument(1);
-            reserveAttemptsByProductId
-                    .computeIfAbsent(productId, ignored -> new AtomicInteger(0))
-                    .incrementAndGet();
-            AtomicInteger remaining = failuresRemainingByProductId.get(productId);
-            if (remaining != null && remaining.getAndDecrement() > 0) {
-                throw new ObjectOptimisticLockingFailureException("Inventory", productId);
+            List<InventoryService.OrderReservationRequest> requests = invocation.getArgument(0);
+            for (InventoryService.OrderReservationRequest request : requests) {
+                String productId = request.productId();
+                reserveAttemptsByProductId
+                        .computeIfAbsent(productId, ignored -> new AtomicInteger(0))
+                        .incrementAndGet();
+                AtomicInteger remaining = failuresRemainingByProductId.get(productId);
+                if (remaining != null && remaining.getAndDecrement() > 0) {
+                    throw new ObjectOptimisticLockingFailureException("Inventory", productId);
+                }
             }
             return invocation.callRealMethod();
-        }).when(inventoryService).reserveForOrder(any(), anyString(), anyInt());
+        }).when(inventoryService).reserveForOrders(anyList());
     }
 
     @AfterEach
@@ -287,12 +288,6 @@ class KafkaDltIntegrationTest {
             );
             createdOrderIds.add(failingOrder.id());
 
-            OrderResponse validOrder = postOrder(
-                    new CreateOrderRequest("cust-dlt-ok", validProductId, 2),
-                    "idem-dlt-repeat-ok-" + UUID.randomUUID()
-            );
-            createdOrderIds.add(validOrder.id());
-
             ConsumerRecord<String, byte[]> dltRecord =
                     awaitDltRecordByKey(dltConsumer, failingOrder.id().toString(), POLL_TIMEOUT);
             assertThat(dltRecord.topic()).isEqualTo(orderCreatedDltTopic);
@@ -307,6 +302,12 @@ class KafkaDltIntegrationTest {
                     .contains(ObjectOptimisticLockingFailureException.class.getSimpleName());
 
             assertThat(reserveAttemptsByProductId.get(failingProductId).get()).isEqualTo(4);
+
+            OrderResponse validOrder = postOrder(
+                    new CreateOrderRequest("cust-dlt-ok", validProductId, 2),
+                    "idem-dlt-repeat-ok-" + UUID.randomUUID()
+            );
+            createdOrderIds.add(validOrder.id());
 
             OrderResponse confirmedValid = awaitOrderStatusOverHttp(
                     validOrder.id(), OrderStatus.CONFIRMED, POLL_TIMEOUT);
