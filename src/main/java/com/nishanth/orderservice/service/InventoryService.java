@@ -1,7 +1,11 @@
 package com.nishanth.orderservice.service;
 
 import com.nishanth.orderservice.model.Inventory;
+import com.nishanth.orderservice.model.OutboxEvent;
+import com.nishanth.orderservice.model.ProcessedEvent;
 import com.nishanth.orderservice.repository.InventoryRepository;
+import com.nishanth.orderservice.repository.ProcessedEventRepository;
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,9 +13,13 @@ import org.springframework.transaction.annotation.Transactional;
 public class InventoryService {
 
     private final InventoryRepository inventoryRepository;
+    private final ProcessedEventRepository processedEventRepository;
 
-    public InventoryService(InventoryRepository inventoryRepository) {
+    public InventoryService(
+            InventoryRepository inventoryRepository,
+            ProcessedEventRepository processedEventRepository) {
         this.inventoryRepository = inventoryRepository;
+        this.processedEventRepository = processedEventRepository;
     }
 
     @Transactional
@@ -29,5 +37,17 @@ public class InventoryService {
 
         inventory.setAvailableQuantity(inventory.getAvailableQuantity() - quantity);
         inventoryRepository.save(inventory);
+    }
+
+    @Transactional
+    public boolean reserveForOrder(UUID orderId, String productId, int quantity) {
+        String eventId = ProcessedEvent.orderCreatedEventId(orderId);
+        if (processedEventRepository.existsById(eventId)) {
+            return false;
+        }
+
+        processedEventRepository.saveAndFlush(new ProcessedEvent(eventId, OutboxEvent.EVENT_TYPE_ORDER_CREATED));
+        reserve(productId, quantity);
+        return true;
     }
 }

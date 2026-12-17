@@ -3,6 +3,7 @@ package com.nishanth.orderservice.event;
 import com.nishanth.orderservice.service.InventoryService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
@@ -25,9 +26,16 @@ public class InventoryEventListener {
         log.info("Received OrderCreatedEvent for orderId={}, productId={}, quantity={}, idempotencyKey={}",
                 event.orderId(), event.productId(), event.quantity(), event.idempotencyKey());
         try {
-            inventoryService.reserve(event.productId(), event.quantity());
-            log.info("Reserved inventory for orderId={}, productId={}, quantity={}",
+            boolean reserved = inventoryService.reserveForOrder(
                     event.orderId(), event.productId(), event.quantity());
+            if (reserved) {
+                log.info("Reserved inventory for orderId={}, productId={}, quantity={}",
+                        event.orderId(), event.productId(), event.quantity());
+            } else {
+                log.info("Duplicate OrderCreatedEvent ignored for orderId={}", event.orderId());
+            }
+        } catch (DataIntegrityViolationException ex) {
+            log.info("Concurrent duplicate OrderCreatedEvent ignored for orderId={}", event.orderId());
         } catch (IllegalArgumentException | IllegalStateException ex) {
             log.warn("Inventory reservation failed for orderId={}, productId={}, quantity={}: {}",
                     event.orderId(), event.productId(), event.quantity(), ex.getMessage());
