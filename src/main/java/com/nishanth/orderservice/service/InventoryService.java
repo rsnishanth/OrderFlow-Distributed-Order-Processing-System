@@ -28,16 +28,19 @@ public class InventoryService {
     private final ProcessedEventRepository processedEventRepository;
     private final OutboxRepository outboxRepository;
     private final ObjectMapper objectMapper;
+    private final ProductCacheService productCacheService;
 
     public InventoryService(
             InventoryRepository inventoryRepository,
             ProcessedEventRepository processedEventRepository,
             OutboxRepository outboxRepository,
-            ObjectMapper objectMapper) {
+            ObjectMapper objectMapper,
+            ProductCacheService productCacheService) {
         this.inventoryRepository = inventoryRepository;
         this.processedEventRepository = processedEventRepository;
         this.outboxRepository = outboxRepository;
         this.objectMapper = objectMapper;
+        this.productCacheService = productCacheService;
     }
 
     @Transactional
@@ -55,6 +58,7 @@ public class InventoryService {
 
         inventory.setAvailableQuantity(inventory.getAvailableQuantity() - quantity);
         inventoryRepository.save(inventory);
+        productCacheService.evictAfterCommit(productId);
     }
 
     @Transactional
@@ -87,6 +91,7 @@ public class InventoryService {
         inventoryRepository.saveAndFlush(inventory);
 
         saveReservedOutbox(orderId);
+        productCacheService.evictAfterCommit(productId);
         return ReservationOutcome.RESERVED;
     }
 

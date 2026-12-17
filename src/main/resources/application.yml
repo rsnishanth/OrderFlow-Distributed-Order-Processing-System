@@ -9,6 +9,14 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 500ms
+      connect-timeout: 500ms
+      repositories:
+        enabled: false
   kafka:
     bootstrap-servers: localhost:9092
     producer:
@@ -33,3 +41,7 @@ app:
   outbox:
     poll-delay-ms: 1000
     scheduling-enabled: true
+  cache:
+    enabled: true
+    product-cache-name: products
+    product-ttl: 5m

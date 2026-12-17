@@ -36,6 +36,9 @@ class InventoryServiceTest {
     @Mock
     private OutboxRepository outboxRepository;
 
+    @Mock
+    private ProductCacheService productCacheService;
+
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     private InventoryService inventoryService;
@@ -46,8 +49,21 @@ class InventoryServiceTest {
                 inventoryRepository,
                 processedEventRepository,
                 outboxRepository,
-                objectMapper
+                objectMapper,
+                productCacheService
         );
+    }
+
+    @Test
+    void reserve_whenSufficientStock_decrementsStockAndEvictsCache() {
+        Inventory inventory = new Inventory("prod-1", 10);
+        when(inventoryRepository.findById("prod-1")).thenReturn(Optional.of(inventory));
+
+        inventoryService.reserve("prod-1", 4);
+
+        assertThat(inventory.getAvailableQuantity()).isEqualTo(6);
+        verify(inventoryRepository).save(inventory);
+        verify(productCacheService).evictAfterCommit("prod-1");
     }
 
     @Test
@@ -81,6 +97,7 @@ class InventoryServiceTest {
         InventoryReservedEvent payload =
                 objectMapper.readValue(outboxEvent.getPayload(), InventoryReservedEvent.class);
         assertThat(payload.orderId()).isEqualTo(orderId);
+        verify(productCacheService).evictAfterCommit("prod-1");
     }
 
     @Test
@@ -112,6 +129,7 @@ class InventoryServiceTest {
                 objectMapper.readValue(outboxEvent.getPayload(), InventoryReservationFailedEvent.class);
         assertThat(payload.orderId()).isEqualTo(orderId);
         assertThat(payload.reason()).contains("Insufficient stock");
+        verify(productCacheService, never()).evictAfterCommit(any());
     }
 
     @Test
@@ -139,6 +157,7 @@ class InventoryServiceTest {
                 objectMapper.readValue(outboxEvent.getPayload(), InventoryReservationFailedEvent.class);
         assertThat(payload.orderId()).isEqualTo(orderId);
         assertThat(payload.reason()).contains("Inventory not found");
+        verify(productCacheService, never()).evictAfterCommit(any());
     }
 
     @Test
@@ -156,5 +175,6 @@ class InventoryServiceTest {
         verify(inventoryRepository, never()).save(any(Inventory.class));
         verify(inventoryRepository, never()).saveAndFlush(any(Inventory.class));
         verify(outboxRepository, never()).save(any(OutboxEvent.class));
+        verify(productCacheService, never()).evictAfterCommit(any());
     }
 }
