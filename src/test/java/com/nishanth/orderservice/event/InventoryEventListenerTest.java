@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.nishanth.orderservice.service.InventoryService;
@@ -85,5 +86,27 @@ class InventoryEventListenerTest {
 
         assertThatThrownBy(() -> inventoryEventListener.handleOrderCreated(event))
                 .isInstanceOf(ObjectOptimisticLockingFailureException.class);
+    }
+
+    @Test
+    void handleOrderCreated_whenOrderIdIsNull_throwsIllegalArgumentExceptionWithoutCallingService() {
+        OrderCreatedEvent event = new OrderCreatedEvent(null, "prod-1", 2, "idem-null-order");
+
+        assertThatThrownBy(() -> inventoryEventListener.handleOrderCreated(event))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("orderId");
+
+        verifyNoInteractions(inventoryService);
+    }
+
+    @Test
+    void handleOrderCreated_whenProductIdIsBlank_throwsIllegalArgumentExceptionWithoutCallingService() {
+        OrderCreatedEvent event = new OrderCreatedEvent(UUID.randomUUID(), "  ", 2, "idem-blank-product");
+
+        assertThatThrownBy(() -> inventoryEventListener.handleOrderCreated(event))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("productId");
+
+        verifyNoInteractions(inventoryService);
     }
 }

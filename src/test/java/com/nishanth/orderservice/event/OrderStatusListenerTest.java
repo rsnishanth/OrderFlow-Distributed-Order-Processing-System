@@ -1,6 +1,8 @@
 package com.nishanth.orderservice.event;
 
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.nishanth.orderservice.service.OrderService;
@@ -40,5 +42,35 @@ class OrderStatusListenerTest {
                 new InventoryReservationFailedEvent(orderId, reason));
 
         verify(orderService).cancelOrder(orderId, reason);
+    }
+
+    @Test
+    void handleInventoryReserved_whenOrderIdIsNull_throwsIllegalArgumentExceptionWithoutCallingService() {
+        assertThatThrownBy(() -> orderStatusListener.handleInventoryReserved(new InventoryReservedEvent(null)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("orderId");
+
+        verifyNoInteractions(orderService);
+    }
+
+    @Test
+    void handleInventoryReservationFailed_whenOrderIdIsNull_throwsIllegalArgumentExceptionWithoutCallingService() {
+        assertThatThrownBy(() -> orderStatusListener.handleInventoryReservationFailed(
+                new InventoryReservationFailedEvent(null, "Insufficient stock")))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("orderId");
+
+        verifyNoInteractions(orderService);
+    }
+
+    @Test
+    void handleUnsupportedPayload_throwsIllegalArgumentExceptionWithoutCallingService() {
+        OrderCreatedEvent wrongEvent = new OrderCreatedEvent(UUID.randomUUID(), "prod-1", 1, "idem-wrong");
+
+        assertThatThrownBy(() -> orderStatusListener.handleUnsupportedPayload(wrongEvent))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Unsupported payload type");
+
+        verifyNoInteractions(orderService);
     }
 }
