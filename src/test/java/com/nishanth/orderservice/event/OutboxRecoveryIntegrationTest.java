@@ -3,6 +3,7 @@ package com.nishanth.orderservice.event;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -11,6 +12,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nishanth.orderservice.dto.CreateOrderRequest;
 import com.nishanth.orderservice.dto.OrderResponse;
 import com.nishanth.orderservice.model.Inventory;
+import com.nishanth.orderservice.model.Order;
+import com.nishanth.orderservice.model.OrderStatus;
 import com.nishanth.orderservice.model.OutboxEvent;
 import com.nishanth.orderservice.model.ProcessedEvent;
 import com.nishanth.orderservice.repository.InventoryRepository;
@@ -117,19 +120,22 @@ class OutboxRecoveryIntegrationTest {
         awaitListenerPartitionAssignment(POLL_TIMEOUT);
 
         doAnswer(invocation -> {
-            OrderCreatedEvent event = invocation.getArgument(0);
-            String product = watchedProductId.get();
-            if (kafkaDown.get() && event != null && product != null && product.equals(event.productId())) {
-                failedPublishAttempts.incrementAndGet();
-                throw new IllegalStateException("Simulated Kafka broker outage for orderId=" + event.orderId());
+            Object rawEvent = invocation.getArgument(2);
+            if (rawEvent instanceof OrderCreatedEvent event) {
+                String product = watchedProductId.get();
+                if (kafkaDown.get() && product != null && product.equals(event.productId())) {
+                    failedPublishAttempts.incrementAndGet();
+                    throw new IllegalStateException("Simulated Kafka broker outage for orderId=" + event.orderId());
+                }
+                Object result = invocation.callRealMethod();
+                UUID targetOrder = watchedOrderId.get();
+                if (targetOrder != null && targetOrder.equals(event.orderId())) {
+                    successfulPublishCount.incrementAndGet();
+                }
+                return result;
             }
-            Object result = invocation.callRealMethod();
-            UUID targetOrder = watchedOrderId.get();
-            if (event != null && targetOrder != null && targetOrder.equals(event.orderId())) {
-                successfulPublishCount.incrementAndGet();
-            }
-            return result;
-        }).when(orderEventProducer).publishOrderCreated(any(OrderCreatedEvent.class));
+            return invocation.callRealMethod();
+        }).when(orderEventProducer).publish(anyString(), anyString(), any());
     }
 
     @AfterEach
@@ -191,14 +197,14 @@ class OutboxRecoveryIntegrationTest {
         // 3. Simulate Kafka recovery and verify event is published to real Kafka and inventory is reserved
         kafkaDown.set(false);
 
-        awaitOutboxPublished(firstOrder.id(), POLL_TIMEOUT);
+        awaitOutboxPublished(firstOrder.id(), OutboxEvent.EVENT_TYPE_ORDER_CREATED, POLL_TIMEOUT);
         awaitInventoryQuantity(productId, 7, POLL_TIMEOUT);
 
         assertThat(successfulPublishCount.get()).isGreaterThanOrEqualTo(1);
         assertThat(processedEventRepository.existsById(ProcessedEvent.orderCreatedEventId(firstOrder.id()))).isTrue();
 
         // 4. Simulate crash between Kafka ack and published_at update (force duplicate redelivery)
-        OutboxEvent publishedRow = outboxRepository.findByAggregateId(firstOrder.id().toString()).get(0);
+        OutboxEvent publishedRow = findOutboxEvent(firstOrder.id(), OutboxEvent.EVENT_TYPE_ORDER_CREATED);
         publishedRow.setPublishedAt(null);
         outboxRepository.save(publishedRow);
 
@@ -209,7 +215,7 @@ class OutboxRecoveryIntegrationTest {
                         + " seconds waiting for OutboxPublisher to republish duplicate event for orderId="
                         + firstOrder.id() + " (observed successful publishes: " + successfulPublishCount.get() + ")."
         );
-        awaitOutboxPublished(firstOrder.id(), POLL_TIMEOUT);
+        awaitOutboxPublished(firstOrder.id(), OutboxEvent.EVENT_TYPE_ORDER_CREATED, POLL_TIMEOUT);
 
         // 5. Post a sentinel order on the single-partition topic to guarantee duplicate was consumed first
         OrderResponse sentinelOrder = postOrder(
@@ -218,11 +224,14 @@ class OutboxRecoveryIntegrationTest {
         );
         createdOrderIds.add(sentinelOrder.id());
 
-        awaitOutboxPublished(sentinelOrder.id(), POLL_TIMEOUT);
+        awaitOutboxPublished(sentinelOrder.id(), OutboxEvent.EVENT_TYPE_ORDER_CREATED, POLL_TIMEOUT);
         awaitInventoryQuantity(productId, 6, POLL_TIMEOUT);
+        awaitOrderStatus(firstOrder.id(), OrderStatus.CONFIRMED, POLL_TIMEOUT);
 
         Inventory finalInventory = inventoryRepository.findById(productId).orElseThrow();
         assertThat(finalInventory.getAvailableQuantity()).isEqualTo(6);
+        assertThat(orderRepository.findById(firstOrder.id()).orElseThrow().getStatus())
+                .isEqualTo(OrderStatus.CONFIRMED);
     }
 
     private OrderResponse postOrder(CreateOrderRequest request, String idempotencyKey) throws Exception {
@@ -268,17 +277,45 @@ class OutboxRecoveryIntegrationTest {
                 + bootstrapServers + ".");
     }
 
-    private void awaitOutboxPublished(UUID orderId, Duration timeout) throws InterruptedException {
+    private OutboxEvent findOutboxEvent(UUID orderId, String eventType) {
+        return outboxRepository.findByAggregateId(orderId.toString()).stream()
+                .filter(event -> eventType.equals(event.getEventType()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(
+                        "Expected outbox event of type " + eventType + " for orderId=" + orderId));
+    }
+
+    private void awaitOutboxPublished(UUID orderId, String eventType, Duration timeout) throws InterruptedException {
         long deadlineNanos = System.nanoTime() + timeout.toNanos();
         while (System.nanoTime() < deadlineNanos) {
-            List<OutboxEvent> events = outboxRepository.findByAggregateId(orderId.toString());
-            if (!events.isEmpty() && events.get(0).getPublishedAt() != null) {
+            boolean published = outboxRepository.findByAggregateId(orderId.toString()).stream()
+                    .filter(event -> eventType.equals(event.getEventType()))
+                    .anyMatch(event -> event.getPublishedAt() != null);
+            if (published) {
                 return;
             }
             Thread.sleep(POLL_INTERVAL_MS);
         }
         fail("Timed out after " + timeout.toSeconds()
-                + " seconds waiting for outbox_events row for orderId=" + orderId + " to have published_at set.");
+                + " seconds waiting for outbox_events row of type " + eventType
+                + " for orderId=" + orderId + " to have published_at set.");
+    }
+
+    private void awaitOrderStatus(UUID orderId, OrderStatus expectedStatus, Duration timeout)
+            throws InterruptedException {
+        long deadlineNanos = System.nanoTime() + timeout.toNanos();
+        OrderStatus lastStatus = null;
+        while (System.nanoTime() < deadlineNanos) {
+            lastStatus = orderRepository.findById(orderId)
+                    .map(Order::getStatus)
+                    .orElse(null);
+            if (expectedStatus == lastStatus) {
+                return;
+            }
+            Thread.sleep(POLL_INTERVAL_MS);
+        }
+        fail("Timed out after " + timeout.toSeconds() + " seconds waiting for orderId=" + orderId
+                + " to reach status " + expectedStatus + " (last observed: " + lastStatus + ").");
     }
 
     private void awaitInventoryQuantity(String productId, int expectedQuantity, Duration timeout)

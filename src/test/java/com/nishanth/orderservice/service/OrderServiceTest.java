@@ -162,4 +162,72 @@ class OrderServiceTest {
                 .isInstanceOf(OrderNotFoundException.class)
                 .hasMessage("Order not found with id: " + orderId);
     }
+
+    @Test
+    void confirmOrder_whenPending_transitionsToConfirmedAndReturnsTrue() {
+        UUID orderId = UUID.randomUUID();
+        when(orderRepository.updateStatusIfCurrent(orderId, OrderStatus.PENDING, OrderStatus.CONFIRMED))
+                .thenReturn(1);
+
+        boolean updated = orderService.confirmOrder(orderId);
+
+        assertThat(updated).isTrue();
+        verify(orderRepository).updateStatusIfCurrent(orderId, OrderStatus.PENDING, OrderStatus.CONFIRMED);
+        verify(orderRepository, never()).findById(orderId);
+    }
+
+    @Test
+    void cancelOrder_whenPending_transitionsToCancelledAndReturnsTrue() {
+        UUID orderId = UUID.randomUUID();
+        when(orderRepository.updateStatusIfCurrent(orderId, OrderStatus.PENDING, OrderStatus.CANCELLED))
+                .thenReturn(1);
+
+        boolean updated = orderService.cancelOrder(orderId, "Insufficient stock for product: prod-1");
+
+        assertThat(updated).isTrue();
+        verify(orderRepository).updateStatusIfCurrent(orderId, OrderStatus.PENDING, OrderStatus.CANCELLED);
+        verify(orderRepository, never()).findById(orderId);
+    }
+
+    @Test
+    void confirmOrder_whenAlreadyTerminal_isIdempotentNoOpAndReturnsFalse() {
+        UUID orderId = UUID.randomUUID();
+        Order confirmedOrder = new Order("cust-1", "prod-1", 1, "idem-term-1");
+        confirmedOrder.setStatus(OrderStatus.CONFIRMED);
+        when(orderRepository.updateStatusIfCurrent(orderId, OrderStatus.PENDING, OrderStatus.CONFIRMED))
+                .thenReturn(0);
+        when(orderRepository.findById(orderId)).thenReturn(Optional.of(confirmedOrder));
+
+        boolean updated = orderService.confirmOrder(orderId);
+
+        assertThat(updated).isFalse();
+        assertThat(confirmedOrder.getStatus()).isEqualTo(OrderStatus.CONFIRMED);
+    }
+
+    @Test
+    void cancelOrder_whenAlreadyConfirmed_doesNotOverwriteTerminalStateAndReturnsFalse() {
+        UUID orderId = UUID.randomUUID();
+        Order confirmedOrder = new Order("cust-1", "prod-1", 1, "idem-term-2");
+        confirmedOrder.setStatus(OrderStatus.CONFIRMED);
+        when(orderRepository.updateStatusIfCurrent(orderId, OrderStatus.PENDING, OrderStatus.CANCELLED))
+                .thenReturn(0);
+        when(orderRepository.findById(orderId)).thenReturn(Optional.of(confirmedOrder));
+
+        boolean updated = orderService.cancelOrder(orderId, "Late failure");
+
+        assertThat(updated).isFalse();
+        assertThat(confirmedOrder.getStatus()).isEqualTo(OrderStatus.CONFIRMED);
+    }
+
+    @Test
+    void cancelOrder_whenOrderNotFound_returnsFalseWithoutThrowing() {
+        UUID orderId = UUID.randomUUID();
+        when(orderRepository.updateStatusIfCurrent(orderId, OrderStatus.PENDING, OrderStatus.CANCELLED))
+                .thenReturn(0);
+        when(orderRepository.findById(orderId)).thenReturn(Optional.empty());
+
+        boolean updated = orderService.cancelOrder(orderId, "Inventory not found");
+
+        assertThat(updated).isFalse();
+    }
 }

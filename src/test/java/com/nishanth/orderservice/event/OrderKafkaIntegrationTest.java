@@ -129,8 +129,17 @@ class OrderKafkaIntegrationTest {
         assertThat(updated.getAvailableQuantity()).isEqualTo(7);
 
         List<OutboxEvent> outboxEvents = outboxRepository.findByAggregateId(response.id().toString());
-        assertThat(outboxEvents).hasSize(1);
-        assertThat(outboxEvents.get(0).getPublishedAt()).isNotNull();
+        assertThat(outboxEvents)
+                .extracting(OutboxEvent::getEventType)
+                .contains(
+                        OutboxEvent.EVENT_TYPE_ORDER_CREATED,
+                        OutboxEvent.EVENT_TYPE_INVENTORY_RESERVED
+                );
+        assertThat(outboxEvents.stream()
+                .filter(e -> OutboxEvent.EVENT_TYPE_ORDER_CREATED.equals(e.getEventType()))
+                .findFirst()
+                .orElseThrow()
+                .getPublishedAt()).isNotNull();
         assertThat(processedEventRepository.existsById(ProcessedEvent.orderCreatedEventId(response.id()))).isTrue();
     }
 
