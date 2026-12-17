@@ -185,9 +185,12 @@ Local `k6` runs (`grafana/k6` Docker fallback, `k6 v2.4.0`, against unmodified d
 
 Full environment details, exact commands, raw `k6` summaries, PostgreSQL verification queries, and Kafka consumer-group lag output: [benchmarks/phase9-load-results.md](benchmarks/phase9-load-results.md).
 
+The inventory consumer reads `orders.created` in batches (max poll size `100`, set in `application.yml`) and reserves stock in one database transaction per batch. Across `30s` single-machine `k6` runs, steady-state consumer throughput (`CURRENT-OFFSET` delta while `OrderCreated` rows are pending) was `100.79 records/s` before batching (`diag2`) and `127.22` to `141.05 records/s` after batching (`diag3`, `diag4`). HTTP `k6` throughput was `684.02 req/s` (`diag3`) and `828.46 req/s` (`diag4`), versus `1,036.67 req/s` (`diag2`); because the client and consumer share one machine, the consumer may have taken CPU from the HTTP path. Raw samples and summaries: [benchmarks/diag2-samples.txt](benchmarks/diag2-samples.txt), [benchmarks/diag3-samples.txt](benchmarks/diag3-samples.txt), and [benchmarks/diag4-samples.txt](benchmarks/diag4-samples.txt).
+
 ## Known Limitations
 
-- The outbox publisher is single-threaded and publishes one row at a time; in the measured throughput run, draining `41,547` orders took `653.25 s`.
+- The single-threaded outbox publisher (one row at a time) is now the throughput limit (`OrderCreated` publish rate about `113` to `141` rows/s across `diag2` to `diag4`; in the measured throughput run, draining `41,547` orders took `653.25 s`).
+- Optimistic-lock fallback and poison-pill handling for shared batches are not yet implemented (Stage 2), and no test covers a failure inside a shared batch.
 - Single-node deployment (one application instance, single-node PostgreSQL, Kafka, and Redis).
 - One partition per Kafka topic.
 - All benchmarks were run on one machine over loopback.
