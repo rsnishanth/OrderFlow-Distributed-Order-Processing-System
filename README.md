@@ -124,3 +124,23 @@ Local sequential benchmark (`100` warmup + `1,000` measured `GET /api/products/p
 - **Throughput:** cache OFF `230.92` to `264.19 req/s`, cache ON `353.99` to `374.19 req/s` (`+41.64%` to `+53.30%`)
 
 Full environment details, commands, percentile tables, and raw output: [benchmarks/phase7-redis-cache-results.md](benchmarks/phase7-redis-cache-results.md).
+
+## Dead-Letter Topics & Poison-Pill Handling (Phase 8)
+
+Kafka consumers (`orders.created`, `inventory.results`) use `ErrorHandlingDeserializer` and a `DefaultErrorHandler` backed by `DeadLetterPublishingRecoverer`:
+
+- **Transient failures** (such as optimistic locking conflicts or temporary database errors) are retried with bounded fixed backoff (`3` retries at `500 ms` intervals) before routing exhausted records to per-topic dead-letter topics (`orders.created.DLT`, `inventory.results.DLT`).
+- **Non-retryable poison pills** (malformed JSON, untrusted payload types, or events missing required identifiers) bypass retries and route directly to the corresponding `.DLT` topic with raw payload bytes preserved and diagnostic headers (`kafka_dlt-original-topic`, `kafka_dlt-original-partition`, `kafka_dlt-original-offset`, and exception metadata), allowing subsequent valid messages on the partition to continue processing.
+- **Expected business rejections** (insufficient stock, missing product) are handled normally without retries or DLT publishing via `InventoryReservationFailedEvent` -> `CANCELLED`.
+- **Observation:** A read-only DLT listener logs incoming dead-letter metadata and payload previews; DLT messages remain on Kafka for inspection (no automated replay tool is included).
+
+Inspect dead-letter records directly (read-only):
+
+```bash
+docker exec order-service-kafka /opt/kafka/bin/kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 \
+  --topic orders.created.DLT \
+  --from-beginning \
+  --property print.headers=true \
+  --property print.key=true
+```
