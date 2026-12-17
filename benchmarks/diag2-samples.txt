@@ -1,0 +1,1405 @@
+=== Diagnostic Drain Samples (RUN_ID=diag2) ===
+Started: 2026-12-17T11:16:00Z
+k6_summary: requests=31115 rate=1036.674046/s created_201=31115 replayed_200=0 failed=0 p50=17.54ms p95=25.82ms p99=36.13ms min=7.07ms avg=18.77ms max=527.57ms
+
+[Sample 1 | 2026-12-17T11:16:00Z] pending=28236 (OC=16784, IR=11452, pub=14867)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=85446 end=88062 lag=2616 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=73829 end=73829 lag=0 dCur=0 dEnd=0
+[Sample 2 | 2026-12-17T11:16:04Z] pending=28121 (OC=16243, IR=11878, pub=15435)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=85946 end=88564 lag=2618 dCur=500 dEnd=502
+  StageB_Ord:   group=order-service topic=inventory.results cur=73853 end=73854 lag=1 dCur=24 dEnd=25
+[Sample 3 | 2026-12-17T11:16:07Z] pending=28017 (OC=15762, IR=12255, pub=15940)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=86303 end=89024 lag=2721 dCur=357 dEnd=460
+  StageB_Ord:   group=order-service topic=inventory.results cur=73874 end=73875 lag=1 dCur=21 dEnd=21
+[Sample 4 | 2026-12-17T11:16:11Z] pending=27919 (OC=15297, IR=12622, pub=16427)
+  StageC_Conns: active=2, idle=8
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|IO|WALSync|1|COMMIT
+  StageC_Act:   active|LWLock|WALWrite|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=86803 end=89492 lag=2689 dCur=500 dEnd=468
+  StageB_Ord:   group=order-service topic=inventory.results cur=73899 end=73899 lag=0 dCur=25 dEnd=24
+[Sample 5 | 2026-12-17T11:16:15Z] pending=27816 (OC=14832, IR=12984, pub=16914)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=86803 end=89947 lag=3144 dCur=0 dEnd=455
+  StageB_Ord:   group=order-service topic=inventory.results cur=73921 end=73921 lag=0 dCur=22 dEnd=22
+[Sample 6 | 2026-12-17T11:16:19Z] pending=27712 (OC=14377, IR=13335, pub=17392)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=87303 end=90428 lag=3125 dCur=500 dEnd=481
+  StageB_Ord:   group=order-service topic=inventory.results cur=73943 end=73943 lag=0 dCur=22 dEnd=22
+[Sample 7 | 2026-12-17T11:16:23Z] pending=27608 (OC=13900, IR=13708, pub=17891)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=87803 end=90883 lag=3080 dCur=500 dEnd=455
+  StageB_Ord:   group=order-service topic=inventory.results cur=73964 end=73964 lag=0 dCur=21 dEnd=21
+[Sample 8 | 2026-12-17T11:16:27Z] pending=27512 (OC=13459, IR=14053, pub=18353)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   active|Client|ClientRead|1|insert into outbox_events (aggregate_id,created_at,event_type,payload,published_
+  StageB_Inv:   group=inventory-service topic=orders.created cur=88303 end=91339 lag=3036 dCur=500 dEnd=456
+  StageB_Ord:   group=order-service topic=inventory.results cur=73986 end=73986 lag=0 dCur=22 dEnd=22
+[Sample 9 | 2026-12-17T11:16:31Z] pending=27403 (OC=12995, IR=14408, pub=18839)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=88424 end=91773 lag=3349 dCur=121 dEnd=434
+  StageB_Ord:   group=order-service topic=inventory.results cur=74008 end=74008 lag=0 dCur=22 dEnd=22
+[Sample 10 | 2026-12-17T11:16:35Z] pending=27305 (OC=12560, IR=14745, pub=19296)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|INSERT INTO processed_events (event_id, event_type, processed_at) VALUES ($1, $2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=88924 end=92259 lag=3335 dCur=500 dEnd=486
+  StageB_Ord:   group=order-service topic=inventory.results cur=74031 end=74031 lag=0 dCur=23 dEnd=23
+[Sample 11 | 2026-12-17T11:16:39Z] pending=27196 (OC=12064, IR=15132, pub=19815)
+  StageC_Conns: active=2, idle=8
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=89424 end=92735 lag=3311 dCur=500 dEnd=476
+  StageB_Ord:   group=order-service topic=inventory.results cur=74054 end=74055 lag=1 dCur=23 dEnd=24
+[Sample 12 | 2026-12-17T11:16:43Z] pending=27085 (OC=11605, IR=15480, pub=20297)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=89424 end=93198 lag=3774 dCur=0 dEnd=463
+  StageB_Ord:   group=order-service topic=inventory.results cur=74077 end=74077 lag=0 dCur=23 dEnd=22
+[Sample 13 | 2026-12-17T11:16:46Z] pending=26977 (OC=11120, IR=15857, pub=20805)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=89924 end=93700 lag=3776 dCur=500 dEnd=502
+  StageB_Ord:   group=order-service topic=inventory.results cur=74101 end=74101 lag=0 dCur=24 dEnd=24
+[Sample 14 | 2026-12-17T11:16:50Z] pending=26865 (OC=10634, IR=16231, pub=21315)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|IO|WALSync|1|insert into outbox_events (aggregate_id,created_at,event_type,payload,published_
+  StageB_Inv:   group=inventory-service topic=orders.created cur=90424 end=94128 lag=3704 dCur=500 dEnd=428
+  StageB_Ord:   group=order-service topic=inventory.results cur=74121 end=74121 lag=0 dCur=20 dEnd=20
+[Sample 15 | 2026-12-17T11:16:54Z] pending=26767 (OC=10205, IR=16562, pub=21764)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update inventory set available_quantity=$1,version=$2 where id=$3 and version=$4
+  StageB_Inv:   group=inventory-service topic=orders.created cur=90924 end=94598 lag=3674 dCur=500 dEnd=470
+  StageB_Ord:   group=order-service topic=inventory.results cur=74144 end=74144 lag=0 dCur=23 dEnd=23
+[Sample 16 | 2026-12-17T11:16:58Z] pending=26674 (OC=9724, IR=16950, pub=22269)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=91273 end=95051 lag=3778 dCur=349 dEnd=453
+  StageB_Ord:   group=order-service topic=inventory.results cur=74166 end=74166 lag=0 dCur=22 dEnd=22
+[Sample 17 | 2026-12-17T11:17:02Z] pending=26585 (OC=9268, IR=17317, pub=22746)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=91773 end=95544 lag=3771 dCur=500 dEnd=493
+  StageB_Ord:   group=order-service topic=inventory.results cur=74188 end=74189 lag=1 dCur=22 dEnd=23
+[Sample 18 | 2026-12-17T11:17:05Z] pending=26477 (OC=8783, IR=17694, pub=23253)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|IO|WALSync|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=91773 end=96000 lag=4227 dCur=0 dEnd=456
+  StageB_Ord:   group=order-service topic=inventory.results cur=74210 end=74210 lag=0 dCur=22 dEnd=21
+[Sample 19 | 2026-12-17T11:17:10Z] pending=26385 (OC=8337, IR=18048, pub=23721)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|INSERT INTO processed_events (event_id, event_type, processed_at) VALUES ($1, $2
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=92273 end=96459 lag=4186 dCur=500 dEnd=459
+  StageB_Ord:   group=order-service topic=inventory.results cur=74233 end=74233 lag=0 dCur=23 dEnd=23
+[Sample 20 | 2026-12-17T11:17:13Z] pending=26282 (OC=7871, IR=18411, pub=24210)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=92773 end=96923 lag=4150 dCur=500 dEnd=464
+  StageB_Ord:   group=order-service topic=inventory.results cur=74255 end=74255 lag=0 dCur=22 dEnd=22
+[Sample 21 | 2026-12-17T11:17:17Z] pending=26175 (OC=7410, IR=18765, pub=24693)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|INSERT INTO processed_events (event_id, event_type, processed_at) VALUES ($1, $2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=93273 end=97384 lag=4111 dCur=500 dEnd=461
+  StageB_Ord:   group=order-service topic=inventory.results cur=74277 end=74277 lag=0 dCur=22 dEnd=22
+[Sample 22 | 2026-12-17T11:17:20Z] pending=26077 (OC=6939, IR=19138, pub=25187)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=93773 end=97868 lag=4095 dCur=500 dEnd=484
+  StageB_Ord:   group=order-service topic=inventory.results cur=74302 end=74303 lag=1 dCur=25 dEnd=26
+[Sample 23 | 2026-12-17T11:17:24Z] pending=25978 (OC=6486, IR=19492, pub=25663)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|1|update inventory set available_quantity=$1,version=$2 where id=$3 and version=$4
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=93773 end=98307 lag=4534 dCur=0 dEnd=439
+  StageB_Ord:   group=order-service topic=inventory.results cur=74322 end=74322 lag=0 dCur=20 dEnd=19
+[Sample 24 | 2026-12-17T11:17:28Z] pending=25882 (OC=6022, IR=19860, pub=26149)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=94452 end=98769 lag=4317 dCur=679 dEnd=462
+  StageB_Ord:   group=order-service topic=inventory.results cur=74344 end=74344 lag=0 dCur=22 dEnd=22
+[Sample 25 | 2026-12-17T11:17:31Z] pending=25778 (OC=5562, IR=20216, pub=26631)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=94452 end=99217 lag=4765 dCur=0 dEnd=448
+  StageB_Ord:   group=order-service topic=inventory.results cur=74367 end=74367 lag=0 dCur=23 dEnd=23
+[Sample 26 | 2026-12-17T11:17:36Z] pending=25671 (OC=5114, IR=20557, pub=27101)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=94952 end=99699 lag=4747 dCur=500 dEnd=482
+  StageB_Ord:   group=order-service topic=inventory.results cur=74390 end=74391 lag=1 dCur=23 dEnd=24
+[Sample 27 | 2026-12-17T11:17:40Z] pending=25559 (OC=4628, IR=20931, pub=27610)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=95452 end=100161 lag=4709 dCur=500 dEnd=462
+  StageB_Ord:   group=order-service topic=inventory.results cur=74412 end=74412 lag=0 dCur=22 dEnd=21
+[Sample 28 | 2026-12-17T11:17:44Z] pending=25456 (OC=4168, IR=21288, pub=28092)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|1|INSERT INTO processed_events (event_id, event_type, processed_at) VALUES ($1, $2
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=95952 end=100659 lag=4707 dCur=500 dEnd=498
+  StageB_Ord:   group=order-service topic=inventory.results cur=74434 end=74434 lag=0 dCur=22 dEnd=22
+[Sample 29 | 2026-12-17T11:17:47Z] pending=25351 (OC=3666, IR=21685, pub=28617)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|insert into outbox_events (aggregate_id,created_at,event_type,payload,published_
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=96452 end=101129 lag=4677 dCur=500 dEnd=470
+  StageB_Ord:   group=order-service topic=inventory.results cur=74457 end=74457 lag=0 dCur=23 dEnd=23
+[Sample 30 | 2026-12-17T11:17:51Z] pending=25251 (OC=3212, IR=22039, pub=29092)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=96452 end=101588 lag=5136 dCur=0 dEnd=459
+  StageB_Ord:   group=order-service topic=inventory.results cur=74478 end=74478 lag=0 dCur=21 dEnd=21
+[Sample 31 | 2026-12-17T11:17:55Z] pending=25146 (OC=2751, IR=22395, pub=29575)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=96952 end=102053 lag=5101 dCur=500 dEnd=465
+  StageB_Ord:   group=order-service topic=inventory.results cur=74500 end=74500 lag=0 dCur=22 dEnd=22
+[Sample 32 | 2026-12-17T11:17:59Z] pending=25038 (OC=2288, IR=22750, pub=30061)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=97452 end=102529 lag=5077 dCur=500 dEnd=476
+  StageB_Ord:   group=order-service topic=inventory.results cur=74525 end=74525 lag=0 dCur=25 dEnd=25
+[Sample 33 | 2026-12-17T11:18:03Z] pending=24921 (OC=1790, IR=23131, pub=30583)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|IO|WALSync|1|insert into outbox_events (aggregate_id,created_at,event_type,payload,published_
+  StageB_Inv:   group=inventory-service topic=orders.created cur=97952 end=103016 lag=5064 dCur=500 dEnd=487
+  StageB_Ord:   group=order-service topic=inventory.results cur=74548 end=74548 lag=0 dCur=23 dEnd=23
+[Sample 34 | 2026-12-17T11:18:07Z] pending=24798 (OC=1311, IR=23487, pub=31086)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|INSERT INTO processed_events (event_id, event_type, processed_at) VALUES ($1, $2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=97952 end=103516 lag=5564 dCur=0 dEnd=500
+  StageB_Ord:   group=order-service topic=inventory.results cur=74571 end=74571 lag=0 dCur=23 dEnd=23
+[Sample 35 | 2026-12-17T11:18:10Z] pending=24683 (OC=803, IR=23880, pub=31618)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=98452 end=104018 lag=5566 dCur=500 dEnd=502
+  StageB_Ord:   group=order-service topic=inventory.results cur=74597 end=74597 lag=0 dCur=26 dEnd=26
+[Sample 36 | 2026-12-17T11:18:14Z] pending=24566 (OC=310, IR=24256, pub=32135)
+  StageC_Conns: active=1, idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|||1|autovacuum: VACUUM ANALYZE public.outbox_events
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update inventory set available_quantity=$1,version=$2 where id=$3 and version=$4
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=98952 end=104432 lag=5480 dCur=500 dEnd=414
+  StageB_Ord:   group=order-service topic=inventory.results cur=74669 end=74675 lag=6 dCur=72 dEnd=78
+[Sample 37 | 2026-12-17T11:18:19Z] pending=24456 (OC=0, IR=24456, pub=32634)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   active|Client|ClientRead|1|insert into outbox_events (aggregate_id,created_at,event_type,payload,published_
+  StageB_Inv:   group=inventory-service topic=orders.created cur=99452 end=104432 lag=4980 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=75216 end=75222 lag=6 dCur=547 dEnd=547
+[Sample 38 | 2026-12-17T11:18:22Z] pending=24329 (OC=0, IR=24329, pub=33176)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|||3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=99952 end=104432 lag=4480 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=75715 end=75722 lag=7 dCur=499 dEnd=500
+[Sample 39 | 2026-12-17T11:18:27Z] pending=24205 (OC=0, IR=24205, pub=33662)
+  StageC_Conns: active=2, idle=7, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|insert into outbox_events (aggregate_id,created_at,event_type,payload,published_
+  StageB_Inv:   group=inventory-service topic=orders.created cur=99952 end=104432 lag=4480 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=76230 end=76236 lag=6 dCur=515 dEnd=514
+[Sample 40 | 2026-12-17T11:18:31Z] pending=24071 (OC=0, IR=24071, pub=34214)
+  StageC_Conns: active=1, idle=7, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|INSERT INTO processed_events (event_id, event_type, processed_at) VALUES ($1, $2
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=100452 end=104432 lag=3980 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=76772 end=76779 lag=7 dCur=542 dEnd=543
+[Sample 41 | 2026-12-17T11:18:35Z] pending=23948 (OC=0, IR=23948, pub=34731)
+  StageC_Conns: idle=7, idle in transaction=3
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update inventory set available_quantity=$1,version=$2 where id=$3 and version=$4
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=100952 end=104432 lag=3480 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=77299 end=77302 lag=3 dCur=527 dEnd=523
+[Sample 42 | 2026-12-17T11:18:39Z] pending=23831 (OC=0, IR=23831, pub=35253)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=101452 end=104432 lag=2980 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=77825 end=77831 lag=6 dCur=526 dEnd=529
+[Sample 43 | 2026-12-17T11:18:43Z] pending=23711 (OC=0, IR=23711, pub=35773)
+  StageC_Conns: active=1, idle=7, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|insert into outbox_events (aggregate_id,created_at,event_type,payload,published_
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=101952 end=104432 lag=2480 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=78344 end=78349 lag=5 dCur=519 dEnd=518
+[Sample 44 | 2026-12-17T11:18:48Z] pending=23578 (OC=0, IR=23578, pub=36303)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|||1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=101952 end=104432 lag=2480 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=78856 end=78861 lag=5 dCur=512 dEnd=512
+[Sample 45 | 2026-12-17T11:18:51Z] pending=23466 (OC=0, IR=23466, pub=36813)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|||1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=102452 end=104432 lag=1980 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=79338 end=79344 lag=6 dCur=482 dEnd=483
+[Sample 46 | 2026-12-17T11:18:56Z] pending=23344 (OC=0, IR=23344, pub=37296)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=102952 end=104432 lag=1480 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=79843 end=79849 lag=6 dCur=505 dEnd=505
+[Sample 47 | 2026-12-17T11:19:00Z] pending=23226 (OC=0, IR=23226, pub=37796)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=103452 end=104432 lag=980 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=80310 end=80310 lag=0 dCur=467 dEnd=461
+[Sample 48 | 2026-12-17T11:19:05Z] pending=23251 (OC=0, IR=23251, pub=38153)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=103452 end=104432 lag=980 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=80673 end=80680 lag=7 dCur=363 dEnd=370
+[Sample 49 | 2026-12-17T11:19:10Z] pending=23177 (OC=0, IR=23177, pub=38622)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|INSERT INTO processed_events (event_id, event_type, processed_at) VALUES ($1, $2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=103952 end=104432 lag=480 dCur=500 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=81193 end=81199 lag=6 dCur=520 dEnd=519
+[Sample 50 | 2026-12-17T11:19:14Z] pending=23056 (OC=0, IR=23056, pub=39154)
+  StageC_Conns: active=1, idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   active|||1|autovacuum: ANALYZE public.orders
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select i1_0.id,i1_0.available_quantity,i1_0.version from inventory i1_0 where i1
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=480 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=81714 end=81721 lag=7 dCur=521 dEnd=522
+[Sample 51 | 2026-12-17T11:19:18Z] pending=22532 (OC=0, IR=22532, pub=39698)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=82263 end=82269 lag=6 dCur=549 dEnd=548
+[Sample 52 | 2026-12-17T11:19:23Z] pending=22012 (OC=0, IR=22012, pub=40218)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=82777 end=82783 lag=6 dCur=514 dEnd=514
+[Sample 53 | 2026-12-17T11:19:27Z] pending=21487 (OC=0, IR=21487, pub=40743)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=83280 end=83285 lag=5 dCur=503 dEnd=502
+[Sample 54 | 2026-12-17T11:19:30Z] pending=20998 (OC=0, IR=20998, pub=41232)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=83783 end=83790 lag=7 dCur=503 dEnd=505
+[Sample 55 | 2026-12-17T11:19:34Z] pending=20478 (OC=0, IR=20478, pub=41752)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageC_Act:   idle in transaction|IO|WALWrite|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=84298 end=84303 lag=5 dCur=515 dEnd=513
+[Sample 56 | 2026-12-17T11:19:38Z] pending=19964 (OC=0, IR=19964, pub=42266)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=84840 end=84846 lag=6 dCur=542 dEnd=543
+[Sample 57 | 2026-12-17T11:19:43Z] pending=19437 (OC=0, IR=19437, pub=42793)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|||2|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=85310 end=85316 lag=6 dCur=470 dEnd=470
+[Sample 58 | 2026-12-17T11:19:47Z] pending=18954 (OC=0, IR=18954, pub=43276)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=85819 end=85824 lag=5 dCur=509 dEnd=508
+[Sample 59 | 2026-12-17T11:19:52Z] pending=18460 (OC=0, IR=18460, pub=43770)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|BEGIN
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=86296 end=86302 lag=6 dCur=477 dEnd=478
+[Sample 60 | 2026-12-17T11:19:56Z] pending=17985 (OC=0, IR=17985, pub=44245)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=86792 end=86797 lag=5 dCur=496 dEnd=495
+[Sample 61 | 2026-12-17T11:20:00Z] pending=17465 (OC=0, IR=17465, pub=44765)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=87309 end=87314 lag=5 dCur=517 dEnd=517
+[Sample 62 | 2026-12-17T11:20:04Z] pending=16972 (OC=0, IR=16972, pub=45258)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|3|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=87797 end=87803 lag=6 dCur=488 dEnd=489
+[Sample 63 | 2026-12-17T11:20:08Z] pending=16471 (OC=0, IR=16471, pub=45759)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|7|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|IO|WALSync|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=88316 end=88321 lag=5 dCur=519 dEnd=518
+[Sample 64 | 2026-12-17T11:20:12Z] pending=15963 (OC=0, IR=15963, pub=46267)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=88787 end=88792 lag=5 dCur=471 dEnd=471
+[Sample 65 | 2026-12-17T11:20:16Z] pending=15480 (OC=0, IR=15480, pub=46750)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=89288 end=89293 lag=5 dCur=501 dEnd=501
+[Sample 66 | 2026-12-17T11:20:20Z] pending=14975 (OC=0, IR=14975, pub=47255)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=89783 end=89788 lag=5 dCur=495 dEnd=495
+[Sample 67 | 2026-12-17T11:20:25Z] pending=14503 (OC=0, IR=14503, pub=47727)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=90265 end=90270 lag=5 dCur=482 dEnd=482
+[Sample 68 | 2026-12-17T11:20:28Z] pending=14005 (OC=0, IR=14005, pub=48225)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=90758 end=90764 lag=6 dCur=493 dEnd=494
+[Sample 69 | 2026-12-17T11:20:32Z] pending=13521 (OC=0, IR=13521, pub=48709)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=91251 end=91256 lag=5 dCur=493 dEnd=492
+[Sample 70 | 2026-12-17T11:20:36Z] pending=13020 (OC=0, IR=13020, pub=49210)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=91742 end=91748 lag=6 dCur=491 dEnd=492
+[Sample 71 | 2026-12-17T11:20:40Z] pending=12539 (OC=0, IR=12539, pub=49691)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|IO|WALSync|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=92223 end=92228 lag=5 dCur=481 dEnd=480
+[Sample 72 | 2026-12-17T11:20:43Z] pending=12053 (OC=0, IR=12053, pub=50177)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=92705 end=92710 lag=5 dCur=482 dEnd=482
+[Sample 73 | 2026-12-17T11:20:47Z] pending=11582 (OC=0, IR=11582, pub=50648)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|||1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=93179 end=93184 lag=5 dCur=474 dEnd=474
+[Sample 74 | 2026-12-17T11:20:51Z] pending=11088 (OC=0, IR=11088, pub=51142)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|LWLock|WALWrite|1|COMMIT
+  StageC_Act:   idle in transaction|IO|WALSync|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=93686 end=93692 lag=6 dCur=507 dEnd=508
+[Sample 75 | 2026-12-17T11:20:55Z] pending=10580 (OC=0, IR=10580, pub=51650)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=94198 end=94203 lag=5 dCur=512 dEnd=511
+[Sample 76 | 2026-12-17T11:20:59Z] pending=10078 (OC=0, IR=10078, pub=52152)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=94680 end=94685 lag=5 dCur=482 dEnd=482
+[Sample 77 | 2026-12-17T11:21:03Z] pending=9585 (OC=0, IR=9585, pub=52645)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=95165 end=95170 lag=5 dCur=485 dEnd=485
+[Sample 78 | 2026-12-17T11:21:07Z] pending=9105 (OC=0, IR=9105, pub=53125)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=95663 end=95669 lag=6 dCur=498 dEnd=499
+[Sample 79 | 2026-12-17T11:21:11Z] pending=8614 (OC=0, IR=8614, pub=53616)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=96141 end=96146 lag=5 dCur=478 dEnd=477
+[Sample 80 | 2026-12-17T11:21:15Z] pending=8140 (OC=0, IR=8140, pub=54090)
+  StageC_Conns: active=1, idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|||1|autovacuum: ANALYZE public.outbox_events
+  StageC_Act:   idle in transaction|Client|ClientRead|1|BEGIN
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=96627 end=96633 lag=6 dCur=486 dEnd=487
+[Sample 81 | 2026-12-17T11:21:19Z] pending=7660 (OC=0, IR=7660, pub=54570)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=97092 end=97097 lag=5 dCur=465 dEnd=464
+[Sample 82 | 2026-12-17T11:21:23Z] pending=7196 (OC=0, IR=7196, pub=55034)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=97553 end=97556 lag=3 dCur=461 dEnd=459
+[Sample 83 | 2026-12-17T11:21:27Z] pending=6738 (OC=0, IR=6738, pub=55492)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=98005 end=98010 lag=5 dCur=452 dEnd=454
+[Sample 84 | 2026-12-17T11:21:32Z] pending=6273 (OC=0, IR=6273, pub=55957)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=98489 end=98495 lag=6 dCur=484 dEnd=485
+[Sample 85 | 2026-12-17T11:21:36Z] pending=5784 (OC=0, IR=5784, pub=56446)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=98977 end=98982 lag=5 dCur=488 dEnd=487
+[Sample 86 | 2026-12-17T11:21:40Z] pending=5307 (OC=0, IR=5307, pub=56923)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=99424 end=99430 lag=6 dCur=447 dEnd=448
+[Sample 87 | 2026-12-17T11:21:44Z] pending=4868 (OC=0, IR=4868, pub=57362)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|IO|WALSync|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=99900 end=99905 lag=5 dCur=476 dEnd=475
+[Sample 88 | 2026-12-17T11:21:48Z] pending=4382 (OC=0, IR=4382, pub=57848)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=100366 end=100371 lag=5 dCur=466 dEnd=466
+[Sample 89 | 2026-12-17T11:21:52Z] pending=3915 (OC=0, IR=3915, pub=58315)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=100840 end=100845 lag=5 dCur=474 dEnd=474
+[Sample 90 | 2026-12-17T11:21:56Z] pending=3443 (OC=0, IR=3443, pub=58787)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=101310 end=101316 lag=6 dCur=470 dEnd=471
+[Sample 91 | 2026-12-17T11:22:00Z] pending=2968 (OC=0, IR=2968, pub=59262)
+  StageC_Conns: idle=9, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=101797 end=101802 lag=5 dCur=487 dEnd=486
+[Sample 92 | 2026-12-17T11:22:03Z] pending=2484 (OC=0, IR=2484, pub=59746)
+  StageC_Conns: active=2, idle=8
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=102271 end=102276 lag=5 dCur=474 dEnd=474
+[Sample 93 | 2026-12-17T11:22:07Z] pending=2028 (OC=0, IR=2028, pub=60202)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|IO|WALSync|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=102721 end=102726 lag=5 dCur=450 dEnd=450
+[Sample 94 | 2026-12-17T11:22:11Z] pending=1564 (OC=0, IR=1564, pub=60666)
+  StageC_Conns: idle=8, idle in transaction=2
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle in transaction|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update orders o1_0 set status=$1 where o1_0.id=$2 and o1_0.status=$3
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=103168 end=103173 lag=5 dCur=447 dEnd=447
+[Sample 95 | 2026-12-17T11:22:16Z] pending=1117 (OC=0, IR=1117, pub=61113)
+  StageC_Conns: active=1, idle=8, idle in transaction=1
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle in transaction|Client|ClientRead|1|update outbox_events set published_at=$1 where id=$2
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=103553 end=103553 lag=0 dCur=385 dEnd=380
+[Sample 96 | 2026-12-17T11:22:19Z] pending=797 (OC=0, IR=797, pub=61433)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=103962 end=103968 lag=6 dCur=409 dEnd=415
+[Sample 97 | 2026-12-17T11:22:23Z] pending=337 (OC=0, IR=337, pub=61893)
+  StageC_Conns: active=1, idle=9
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   active|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=104387 end=104387 lag=0 dCur=425 dEnd=419
+[Sample 98 | 2026-12-17T11:22:27Z] pending=0 (OC=0, IR=0, pub=62230)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|2|COMMIT
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=104387 end=104387 lag=0 dCur=0 dEnd=0
+[Sample 99 | 2026-12-17T11:22:31Z] pending=0 (OC=0, IR=0, pub=62230)
+  StageC_Conns: idle=10
+  StageC_Act:   idle|Client|ClientRead|8|
+  StageC_Act:   idle|Client|ClientRead|1|COMMIT
+  StageC_Act:   idle|Client|ClientRead|1|select oe1_0.id,oe1_0.aggregate_id,oe1_0.created_at,oe1_0.event_type,oe1_0.paylo
+  StageB_Inv:   group=inventory-service topic=orders.created cur=104432 end=104432 lag=0 dCur=0 dEnd=0
+  StageB_Ord:   group=order-service topic=inventory.results cur=104387 end=104387 lag=0 dCur=0 dEnd=0
+
+Drain complete at: 2026-12-17T11:22:34Z
+
+=== Stage A: outbox_events published_at grouped by second ===
+          sec           |    event_type     | published_count | avg_lag_s 
+------------------------+-------------------+-----------------+-----------
+ 2026-12-17 11:14:19+00 | OrderCreated      |              16 |      1.56
+ 2026-12-17 11:14:20+00 | OrderCreated      |              46 |      2.14
+ 2026-12-17 11:14:21+00 | OrderCreated      |              41 |      3.06
+ 2026-12-17 11:14:22+00 | OrderCreated      |              45 |      3.98
+ 2026-12-17 11:14:23+00 | OrderCreated      |              51 |      4.90
+ 2026-12-17 11:14:24+00 | OrderCreated      |              53 |      5.86
+ 2026-12-17 11:14:25+00 | OrderCreated      |              58 |      6.76
+ 2026-12-17 11:14:26+00 | OrderCreated      |              21 |      7.37
+ 2026-12-17 11:14:27+00 | OrderCreated      |              24 |      8.95
+ 2026-12-17 11:14:28+00 | OrderCreated      |              55 |      9.58
+ 2026-12-17 11:14:29+00 | OrderCreated      |              57 |     10.49
+ 2026-12-17 11:14:30+00 | OrderCreated      |              60 |     11.43
+ 2026-12-17 11:14:31+00 | OrderCreated      |              55 |     12.36
+ 2026-12-17 11:14:32+00 | OrderCreated      |              59 |     13.30
+ 2026-12-17 11:14:33+00 | OrderCreated      |              61 |     14.22
+ 2026-12-17 11:14:34+00 | OrderCreated      |              64 |     15.11
+ 2026-12-17 11:14:35+00 | OrderCreated      |              71 |     16.00
+ 2026-12-17 11:14:36+00 | OrderCreated      |              67 |     16.88
+ 2026-12-17 11:14:37+00 | OrderCreated      |              64 |     17.81
+ 2026-12-17 11:14:38+00 | InventoryReserved |               1 |     18.58
+ 2026-12-17 11:14:38+00 | OrderCreated      |              61 |     18.76
+ 2026-12-17 11:14:39+00 | OrderCreated      |              58 |     19.70
+ 2026-12-17 11:14:40+00 | OrderCreated      |              53 |     20.65
+ 2026-12-17 11:14:41+00 | OrderCreated      |              54 |     21.60
+ 2026-12-17 11:14:42+00 | OrderCreated      |              61 |     22.54
+ 2026-12-17 11:14:43+00 | OrderCreated      |              63 |     23.46
+ 2026-12-17 11:14:44+00 | OrderCreated      |              63 |     24.41
+ 2026-12-17 11:14:45+00 | OrderCreated      |              66 |     25.36
+ 2026-12-17 11:14:46+00 | OrderCreated      |              69 |     26.29
+ 2026-12-17 11:14:47+00 | OrderCreated      |              99 |     27.34
+ 2026-12-17 11:14:48+00 | OrderCreated      |             149 |     27.96
+ 2026-12-17 11:14:49+00 | OrderCreated      |             165 |     28.89
+ 2026-12-17 11:14:50+00 | OrderCreated      |             179 |     29.68
+ 2026-12-17 11:14:51+00 | OrderCreated      |             171 |     30.51
+ 2026-12-17 11:14:52+00 | InventoryReserved |               4 |     31.42
+ 2026-12-17 11:14:52+00 | OrderCreated      |             182 |     31.31
+ 2026-12-17 11:14:53+00 | InventoryReserved |               8 |     32.11
+ 2026-12-17 11:14:53+00 | OrderCreated      |             178 |     32.11
+ 2026-12-17 11:14:54+00 | InventoryReserved |               7 |     32.98
+ 2026-12-17 11:14:54+00 | OrderCreated      |             175 |     32.93
+ 2026-12-17 11:14:55+00 | InventoryReserved |               7 |     33.73
+ 2026-12-17 11:14:55+00 | OrderCreated      |             192 |     33.73
+ 2026-12-17 11:14:56+00 | InventoryReserved |               8 |     34.45
+ 2026-12-17 11:14:56+00 | OrderCreated      |             170 |     34.48
+ 2026-12-17 11:14:57+00 | InventoryReserved |               6 |     35.26
+ 2026-12-17 11:14:57+00 | OrderCreated      |             171 |     35.31
+ 2026-12-17 11:14:58+00 | InventoryReserved |               8 |     36.12
+ 2026-12-17 11:14:58+00 | OrderCreated      |             182 |     36.13
+ 2026-12-17 11:14:59+00 | InventoryReserved |               8 |     36.93
+ 2026-12-17 11:14:59+00 | OrderCreated      |             182 |     36.90
+ 2026-12-17 11:15:00+00 | InventoryReserved |               8 |     37.70
+ 2026-12-17 11:15:00+00 | OrderCreated      |             190 |     37.68
+ 2026-12-17 11:15:01+00 | InventoryReserved |               8 |     38.50
+ 2026-12-17 11:15:01+00 | OrderCreated      |             193 |     38.46
+ 2026-12-17 11:15:02+00 | InventoryReserved |               7 |     39.27
+ 2026-12-17 11:15:02+00 | OrderCreated      |             186 |     39.27
+ 2026-12-17 11:15:03+00 | InventoryReserved |               9 |     40.08
+ 2026-12-17 11:15:03+00 | OrderCreated      |             185 |     40.07
+ 2026-12-17 11:15:04+00 | InventoryReserved |               7 |     40.93
+ 2026-12-17 11:15:04+00 | OrderCreated      |             163 |     40.88
+ 2026-12-17 11:15:05+00 | InventoryReserved |               7 |     41.72
+ 2026-12-17 11:15:05+00 | OrderCreated      |             168 |     41.72
+ 2026-12-17 11:15:06+00 | InventoryReserved |               8 |     42.55
+ 2026-12-17 11:15:06+00 | OrderCreated      |             185 |     42.55
+ 2026-12-17 11:15:07+00 | InventoryReserved |               8 |     43.31
+ 2026-12-17 11:15:07+00 | OrderCreated      |             187 |     43.34
+ 2026-12-17 11:15:08+00 | InventoryReserved |               8 |     44.08
+ 2026-12-17 11:15:08+00 | OrderCreated      |             194 |     44.13
+ 2026-12-17 11:15:09+00 | InventoryReserved |               9 |     44.93
+ 2026-12-17 11:15:09+00 | OrderCreated      |             185 |     44.90
+ 2026-12-17 11:15:10+00 | InventoryReserved |               8 |     45.75
+ 2026-12-17 11:15:10+00 | OrderCreated      |             193 |     45.73
+ 2026-12-17 11:15:11+00 | InventoryReserved |               8 |     46.52
+ 2026-12-17 11:15:11+00 | OrderCreated      |             190 |     46.54
+ 2026-12-17 11:15:12+00 | InventoryReserved |               8 |     47.35
+ 2026-12-17 11:15:12+00 | OrderCreated      |             168 |     47.37
+ 2026-12-17 11:15:13+00 | InventoryReserved |               8 |     48.28
+ 2026-12-17 11:15:13+00 | OrderCreated      |             170 |     48.22
+ 2026-12-17 11:15:14+00 | InventoryReserved |               8 |     49.10
+ 2026-12-17 11:15:14+00 | OrderCreated      |             176 |     49.06
+ 2026-12-17 11:15:15+00 | InventoryReserved |               8 |     49.93
+ 2026-12-17 11:15:15+00 | OrderCreated      |             180 |     49.91
+ 2026-12-17 11:15:16+00 | InventoryReserved |               8 |     50.75
+ 2026-12-17 11:15:16+00 | OrderCreated      |             187 |     50.73
+ 2026-12-17 11:15:17+00 | InventoryReserved |               8 |     51.57
+ 2026-12-17 11:15:17+00 | OrderCreated      |             192 |     51.56
+ 2026-12-17 11:15:18+00 | InventoryReserved |               9 |     52.39
+ 2026-12-17 11:15:18+00 | OrderCreated      |             192 |     52.39
+ 2026-12-17 11:15:19+00 | InventoryReserved |               8 |     53.25
+ 2026-12-17 11:15:19+00 | OrderCreated      |             180 |     53.22
+ 2026-12-17 11:15:20+00 | InventoryReserved |               6 |     54.09
+ 2026-12-17 11:15:20+00 | OrderCreated      |             152 |     54.11
+ 2026-12-17 11:15:21+00 | InventoryReserved |               7 |     54.91
+ 2026-12-17 11:15:21+00 | OrderCreated      |             156 |     54.95
+ 2026-12-17 11:15:22+00 | InventoryReserved |               7 |     55.78
+ 2026-12-17 11:15:22+00 | OrderCreated      |             177 |     55.79
+ 2026-12-17 11:15:23+00 | InventoryReserved |               9 |     56.56
+ 2026-12-17 11:15:23+00 | OrderCreated      |             174 |     56.58
+ 2026-12-17 11:15:24+00 | InventoryReserved |               9 |     57.37
+ 2026-12-17 11:15:24+00 | OrderCreated      |             187 |     57.37
+ 2026-12-17 11:15:25+00 | InventoryReserved |               5 |     58.10
+ 2026-12-17 11:15:25+00 | OrderCreated      |             137 |     58.07
+ 2026-12-17 11:15:27+00 | InventoryReserved |               8 |     60.03
+ 2026-12-17 11:15:27+00 | OrderCreated      |             175 |     60.05
+ 2026-12-17 11:15:28+00 | InventoryReserved |               7 |     60.89
+ 2026-12-17 11:15:28+00 | OrderCreated      |             156 |     60.91
+ 2026-12-17 11:15:29+00 | InventoryReserved |               7 |     61.75
+ 2026-12-17 11:15:29+00 | OrderCreated      |             166 |     61.77
+ 2026-12-17 11:15:30+00 | InventoryReserved |               9 |     62.55
+ 2026-12-17 11:15:30+00 | OrderCreated      |             188 |     62.60
+ 2026-12-17 11:15:31+00 | InventoryReserved |              10 |     63.37
+ 2026-12-17 11:15:31+00 | OrderCreated      |             188 |     63.42
+ 2026-12-17 11:15:32+00 | InventoryReserved |               8 |     64.23
+ 2026-12-17 11:15:32+00 | OrderCreated      |             193 |     64.24
+ 2026-12-17 11:15:33+00 | InventoryReserved |               9 |     65.08
+ 2026-12-17 11:15:33+00 | OrderCreated      |             194 |     65.07
+ 2026-12-17 11:15:34+00 | InventoryReserved |               8 |     65.89
+ 2026-12-17 11:15:34+00 | OrderCreated      |             193 |     65.90
+ 2026-12-17 11:15:35+00 | InventoryReserved |               9 |     66.68
+ 2026-12-17 11:15:35+00 | OrderCreated      |             175 |     66.69
+ 2026-12-17 11:15:36+00 | InventoryReserved |               7 |     67.51
+ 2026-12-17 11:15:36+00 | OrderCreated      |             162 |     67.52
+ 2026-12-17 11:15:37+00 | InventoryReserved |               9 |     68.38
+ 2026-12-17 11:15:37+00 | OrderCreated      |             178 |     68.38
+ 2026-12-17 11:15:38+00 | InventoryReserved |               8 |     69.22
+ 2026-12-17 11:15:38+00 | OrderCreated      |             190 |     69.19
+ 2026-12-17 11:15:39+00 | InventoryReserved |               8 |     69.99
+ 2026-12-17 11:15:39+00 | OrderCreated      |             174 |     70.04
+ 2026-12-17 11:15:40+00 | InventoryReserved |               8 |     70.87
+ 2026-12-17 11:15:40+00 | OrderCreated      |             185 |     70.87
+ 2026-12-17 11:15:41+00 | InventoryReserved |               8 |     71.69
+ 2026-12-17 11:15:41+00 | OrderCreated      |             189 |     71.71
+ 2026-12-17 11:15:42+00 | InventoryReserved |               8 |     72.52
+ 2026-12-17 11:15:42+00 | OrderCreated      |             177 |     72.53
+ 2026-12-17 11:15:43+00 | InventoryReserved |               8 |     73.36
+ 2026-12-17 11:15:43+00 | OrderCreated      |             164 |     73.34
+ 2026-12-17 11:15:44+00 | InventoryReserved |               7 |     74.25
+ 2026-12-17 11:15:44+00 | OrderCreated      |             161 |     74.22
+ 2026-12-17 11:15:45+00 | InventoryReserved |               8 |     75.07
+ 2026-12-17 11:15:45+00 | OrderCreated      |             174 |     75.07
+ 2026-12-17 11:15:46+00 | InventoryReserved |               9 |     75.91
+ 2026-12-17 11:15:46+00 | OrderCreated      |             192 |     75.90
+ 2026-12-17 11:15:47+00 | InventoryReserved |               9 |     76.73
+ 2026-12-17 11:15:47+00 | OrderCreated      |             184 |     76.71
+ 2026-12-17 11:15:48+00 | InventoryReserved |               9 |     77.53
+ 2026-12-17 11:15:48+00 | OrderCreated      |             189 |     77.52
+ 2026-12-17 11:15:49+00 | InventoryReserved |               9 |     78.38
+ 2026-12-17 11:15:49+00 | OrderCreated      |             183 |     78.35
+ 2026-12-17 11:15:50+00 | InventoryReserved |               8 |     79.19
+ 2026-12-17 11:15:50+00 | OrderCreated      |             184 |     79.17
+ 2026-12-17 11:15:51+00 | InventoryReserved |               8 |     80.02
+ 2026-12-17 11:15:51+00 | OrderCreated      |             157 |     79.99
+ 2026-12-17 11:15:52+00 | InventoryReserved |               6 |     80.86
+ 2026-12-17 11:15:52+00 | OrderCreated      |             138 |     80.86
+ 2026-12-17 11:15:53+00 | InventoryReserved |               8 |     81.65
+ 2026-12-17 11:15:53+00 | OrderCreated      |             164 |     81.71
+ 2026-12-17 11:15:54+00 | InventoryReserved |               9 |     82.51
+ 2026-12-17 11:15:54+00 | OrderCreated      |             181 |     82.51
+ 2026-12-17 11:15:55+00 | InventoryReserved |               7 |     83.35
+ 2026-12-17 11:15:55+00 | OrderCreated      |             172 |     83.34
+ 2026-12-17 11:15:56+00 | InventoryReserved |               9 |     84.18
+ 2026-12-17 11:15:56+00 | OrderCreated      |             189 |     84.18
+ 2026-12-17 11:15:57+00 | InventoryReserved |               9 |     84.99
+ 2026-12-17 11:15:57+00 | OrderCreated      |             191 |     84.99
+ 2026-12-17 11:15:58+00 | InventoryReserved |               9 |     85.80
+ 2026-12-17 11:15:58+00 | OrderCreated      |             192 |     85.79
+ 2026-12-17 11:15:59+00 | InventoryReserved |               7 |     86.57
+ 2026-12-17 11:15:59+00 | OrderCreated      |             155 |     86.60
+ 2026-12-17 11:16:00+00 | InventoryReserved |               7 |     87.49
+ 2026-12-17 11:16:00+00 | OrderCreated      |             135 |     87.50
+ 2026-12-17 11:16:01+00 | InventoryReserved |               8 |     88.41
+ 2026-12-17 11:16:01+00 | OrderCreated      |             141 |     88.39
+ 2026-12-17 11:16:02+00 | InventoryReserved |               6 |     89.26
+ 2026-12-17 11:16:02+00 | OrderCreated      |             142 |     89.24
+ 2026-12-17 11:16:03+00 | InventoryReserved |               8 |     90.13
+ 2026-12-17 11:16:03+00 | OrderCreated      |             150 |     90.12
+ 2026-12-17 11:16:04+00 | InventoryReserved |               8 |     90.93
+ 2026-12-17 11:16:04+00 | OrderCreated      |             168 |     90.93
+ 2026-12-17 11:16:05+00 | InventoryReserved |               7 |     91.76
+ 2026-12-17 11:16:05+00 | OrderCreated      |             143 |     91.78
+ 2026-12-17 11:16:06+00 | InventoryReserved |               7 |     92.70
+ 2026-12-17 11:16:06+00 | OrderCreated      |             134 |     92.68
+ 2026-12-17 11:16:07+00 | InventoryReserved |               7 |     93.58
+ 2026-12-17 11:16:07+00 | OrderCreated      |             146 |     93.54
+ 2026-12-17 11:16:08+00 | InventoryReserved |               6 |     94.48
+ 2026-12-17 11:16:08+00 | OrderCreated      |             123 |     94.41
+ 2026-12-17 11:16:09+00 | InventoryReserved |               4 |     95.30
+ 2026-12-17 11:16:09+00 | OrderCreated      |             103 |     95.30
+ 2026-12-17 11:16:10+00 | InventoryReserved |               6 |     96.24
+ 2026-12-17 11:16:10+00 | OrderCreated      |             130 |     96.25
+ 2026-12-17 11:16:11+00 | InventoryReserved |               7 |     97.08
+ 2026-12-17 11:16:11+00 | OrderCreated      |             148 |     97.10
+ 2026-12-17 11:16:12+00 | InventoryReserved |               6 |     97.97
+ 2026-12-17 11:16:12+00 | OrderCreated      |             129 |     97.99
+ 2026-12-17 11:16:13+00 | InventoryReserved |               6 |     98.87
+ 2026-12-17 11:16:13+00 | OrderCreated      |             115 |     98.88
+ 2026-12-17 11:16:14+00 | InventoryReserved |               6 |     99.82
+ 2026-12-17 11:16:14+00 | OrderCreated      |             106 |     99.86
+ 2026-12-17 11:16:15+00 | InventoryReserved |               6 |    100.72
+ 2026-12-17 11:16:15+00 | OrderCreated      |             127 |    100.68
+ 2026-12-17 11:16:16+00 | InventoryReserved |               5 |    101.60
+ 2026-12-17 11:16:16+00 | OrderCreated      |              98 |    101.57
+ 2026-12-17 11:16:17+00 | InventoryReserved |               4 |    102.61
+ 2026-12-17 11:16:17+00 | OrderCreated      |              85 |    102.54
+ 2026-12-17 11:16:18+00 | InventoryReserved |               6 |    103.43
+ 2026-12-17 11:16:18+00 | OrderCreated      |             120 |    103.45
+ 2026-12-17 11:16:19+00 | InventoryReserved |               7 |    104.35
+ 2026-12-17 11:16:19+00 | OrderCreated      |             150 |    104.33
+ 2026-12-17 11:16:20+00 | InventoryReserved |               6 |    105.19
+ 2026-12-17 11:16:20+00 | OrderCreated      |             123 |    105.18
+ 2026-12-17 11:16:21+00 | InventoryReserved |               4 |    106.13
+ 2026-12-17 11:16:21+00 | OrderCreated      |             106 |    106.12
+ 2026-12-17 11:16:22+00 | InventoryReserved |               6 |    107.06
+ 2026-12-17 11:16:22+00 | OrderCreated      |             114 |    107.09
+ 2026-12-17 11:16:23+00 | InventoryReserved |               6 |    107.95
+ 2026-12-17 11:16:23+00 | OrderCreated      |             133 |    107.94
+ 2026-12-17 11:16:24+00 | InventoryReserved |               6 |    108.84
+ 2026-12-17 11:16:24+00 | OrderCreated      |             111 |    108.79
+ 2026-12-17 11:16:25+00 | InventoryReserved |               4 |    109.78
+ 2026-12-17 11:16:25+00 | OrderCreated      |             104 |    109.73
+ 2026-12-17 11:16:26+00 | InventoryReserved |               4 |    110.66
+ 2026-12-17 11:16:26+00 | OrderCreated      |             101 |    110.66
+ 2026-12-17 11:16:27+00 | InventoryReserved |               6 |    111.53
+ 2026-12-17 11:16:27+00 | OrderCreated      |             108 |    111.56
+ 2026-12-17 11:16:28+00 | InventoryReserved |               5 |    112.44
+ 2026-12-17 11:16:28+00 | OrderCreated      |             111 |    112.48
+ 2026-12-17 11:16:29+00 | InventoryReserved |               5 |    113.35
+ 2026-12-17 11:16:29+00 | OrderCreated      |              93 |    113.37
+ 2026-12-17 11:16:30+00 | InventoryReserved |               4 |    114.34
+ 2026-12-17 11:16:30+00 | OrderCreated      |              93 |    114.33
+ 2026-12-17 11:16:31+00 | InventoryReserved |               7 |    115.24
+ 2026-12-17 11:16:31+00 | OrderCreated      |             128 |    115.22
+ 2026-12-17 11:16:32+00 | InventoryReserved |               6 |    116.14
+ 2026-12-17 11:16:32+00 | OrderCreated      |             113 |    116.11
+ 2026-12-17 11:16:33+00 | InventoryReserved |               4 |    117.07
+ 2026-12-17 11:16:33+00 | OrderCreated      |              82 |    117.03
+ 2026-12-17 11:16:34+00 | InventoryReserved |               4 |    118.04
+ 2026-12-17 11:16:34+00 | OrderCreated      |              88 |    118.02
+ 2026-12-17 11:16:35+00 | InventoryReserved |               6 |    118.87
+ 2026-12-17 11:16:35+00 | OrderCreated      |             125 |    118.91
+ 2026-12-17 11:16:36+00 | InventoryReserved |               7 |    119.75
+ 2026-12-17 11:16:36+00 | OrderCreated      |             136 |    119.75
+ 2026-12-17 11:16:37+00 | InventoryReserved |               5 |    120.67
+ 2026-12-17 11:16:37+00 | OrderCreated      |             119 |    120.66
+ 2026-12-17 11:16:38+00 | InventoryReserved |               7 |    121.60
+ 2026-12-17 11:16:38+00 | OrderCreated      |             140 |    121.58
+ 2026-12-17 11:16:39+00 | InventoryReserved |               7 |    122.44
+ 2026-12-17 11:16:39+00 | OrderCreated      |             156 |    122.44
+ 2026-12-17 11:16:40+00 | InventoryReserved |               7 |    123.22
+ 2026-12-17 11:16:40+00 | OrderCreated      |             140 |    123.30
+ 2026-12-17 11:16:41+00 | InventoryReserved |               6 |    124.18
+ 2026-12-17 11:16:41+00 | OrderCreated      |             121 |    124.21
+ 2026-12-17 11:16:42+00 | InventoryReserved |               6 |    125.08
+ 2026-12-17 11:16:42+00 | OrderCreated      |             121 |    125.09
+ 2026-12-17 11:16:43+00 | InventoryReserved |               5 |    125.99
+ 2026-12-17 11:16:43+00 | OrderCreated      |             107 |    126.02
+ 2026-12-17 11:16:44+00 | InventoryReserved |               6 |    126.89
+ 2026-12-17 11:16:44+00 | OrderCreated      |             111 |    126.92
+ 2026-12-17 11:16:45+00 | InventoryReserved |               6 |    127.84
+ 2026-12-17 11:16:45+00 | OrderCreated      |             130 |    127.83
+ 2026-12-17 11:16:46+00 | InventoryReserved |               7 |    128.73
+ 2026-12-17 11:16:46+00 | OrderCreated      |             150 |    128.70
+ 2026-12-17 11:16:47+00 | InventoryReserved |               6 |    129.52
+ 2026-12-17 11:16:47+00 | OrderCreated      |             136 |    129.55
+ 2026-12-17 11:16:48+00 | InventoryReserved |               6 |    130.41
+ 2026-12-17 11:16:48+00 | OrderCreated      |             112 |    130.47
+ 2026-12-17 11:16:49+00 | InventoryReserved |               6 |    131.34
+ 2026-12-17 11:16:49+00 | OrderCreated      |             131 |    131.39
+ 2026-12-17 11:16:50+00 | InventoryReserved |               7 |    132.24
+ 2026-12-17 11:16:50+00 | OrderCreated      |             136 |    132.24
+ 2026-12-17 11:16:51+00 | InventoryReserved |               5 |    133.10
+ 2026-12-17 11:16:51+00 | OrderCreated      |             115 |    133.11
+ 2026-12-17 11:16:52+00 | InventoryReserved |               4 |    134.07
+ 2026-12-17 11:16:52+00 | OrderCreated      |              65 |    133.98
+ 2026-12-17 11:16:53+00 | InventoryReserved |               4 |    135.15
+ 2026-12-17 11:16:53+00 | OrderCreated      |              90 |    135.04
+ 2026-12-17 11:16:54+00 | InventoryReserved |               6 |    135.95
+ 2026-12-17 11:16:54+00 | OrderCreated      |             127 |    135.91
+ 2026-12-17 11:16:55+00 | InventoryReserved |               6 |    136.81
+ 2026-12-17 11:16:55+00 | OrderCreated      |             133 |    136.77
+ 2026-12-17 11:16:56+00 | InventoryReserved |               6 |    137.69
+ 2026-12-17 11:16:56+00 | OrderCreated      |             125 |    137.66
+ 2026-12-17 11:16:57+00 | InventoryReserved |               6 |    138.52
+ 2026-12-17 11:16:57+00 | OrderCreated      |             124 |    138.54
+ 2026-12-17 11:16:58+00 | InventoryReserved |               7 |    139.36
+ 2026-12-17 11:16:58+00 | OrderCreated      |             148 |    139.41
+ 2026-12-17 11:16:59+00 | InventoryReserved |               6 |    140.21
+ 2026-12-17 11:16:59+00 | OrderCreated      |             123 |    140.27
+ 2026-12-17 11:17:00+00 | InventoryReserved |               5 |    141.16
+ 2026-12-17 11:17:00+00 | OrderCreated      |             107 |    141.18
+ 2026-12-17 11:17:01+00 | InventoryReserved |               5 |    142.04
+ 2026-12-17 11:17:01+00 | OrderCreated      |             112 |    142.09
+ 2026-12-17 11:17:02+00 | InventoryReserved |               8 |    142.90
+ 2026-12-17 11:17:02+00 | OrderCreated      |             152 |    142.93
+ 2026-12-17 11:17:03+00 | InventoryReserved |               6 |    143.78
+ 2026-12-17 11:17:03+00 | OrderCreated      |             131 |    143.78
+ 2026-12-17 11:17:04+00 | InventoryReserved |               6 |    144.69
+ 2026-12-17 11:17:04+00 | OrderCreated      |             127 |    144.69
+ 2026-12-17 11:17:05+00 | InventoryReserved |               6 |    145.58
+ 2026-12-17 11:17:05+00 | OrderCreated      |             141 |    145.58
+ 2026-12-17 11:17:06+00 | InventoryReserved |               6 |    146.40
+ 2026-12-17 11:17:06+00 | OrderCreated      |             128 |    146.43
+ 2026-12-17 11:17:07+00 | InventoryReserved |               5 |    147.27
+ 2026-12-17 11:17:07+00 | OrderCreated      |              88 |    147.28
+ 2026-12-17 11:17:08+00 | InventoryReserved |               4 |    148.27
+ 2026-12-17 11:17:08+00 | OrderCreated      |              95 |    148.24
+ 2026-12-17 11:17:09+00 | InventoryReserved |               6 |    149.15
+ 2026-12-17 11:17:09+00 | OrderCreated      |             119 |    149.14
+ 2026-12-17 11:17:10+00 | InventoryReserved |               6 |    149.98
+ 2026-12-17 11:17:10+00 | OrderCreated      |             126 |    150.01
+ 2026-12-17 11:17:11+00 | InventoryReserved |               5 |    150.81
+ 2026-12-17 11:17:11+00 | OrderCreated      |             111 |    150.86
+ 2026-12-17 11:17:12+00 | InventoryReserved |               7 |    151.76
+ 2026-12-17 11:17:12+00 | OrderCreated      |             125 |    151.79
+ 2026-12-17 11:17:13+00 | InventoryReserved |               7 |    152.68
+ 2026-12-17 11:17:13+00 | OrderCreated      |             144 |    152.64
+ 2026-12-17 11:17:14+00 | InventoryReserved |               6 |    153.49
+ 2026-12-17 11:17:14+00 | OrderCreated      |             139 |    153.46
+ 2026-12-17 11:17:15+00 | InventoryReserved |               6 |    154.35
+ 2026-12-17 11:17:15+00 | OrderCreated      |             119 |    154.34
+ 2026-12-17 11:17:16+00 | InventoryReserved |               6 |    155.25
+ 2026-12-17 11:17:16+00 | OrderCreated      |             121 |    155.23
+ 2026-12-17 11:17:17+00 | InventoryReserved |               6 |    156.16
+ 2026-12-17 11:17:17+00 | OrderCreated      |             129 |    156.11
+ 2026-12-17 11:17:18+00 | InventoryReserved |               6 |    157.00
+ 2026-12-17 11:17:18+00 | OrderCreated      |             118 |    157.01
+ 2026-12-17 11:17:19+00 | InventoryReserved |               5 |    157.88
+ 2026-12-17 11:17:19+00 | OrderCreated      |             127 |    157.88
+ 2026-12-17 11:17:20+00 | InventoryReserved |               8 |    158.70
+ 2026-12-17 11:17:20+00 | OrderCreated      |             149 |    158.74
+ 2026-12-17 11:17:21+00 | InventoryReserved |               8 |    159.56
+ 2026-12-17 11:17:21+00 | OrderCreated      |             142 |    159.57
+ 2026-12-17 11:17:22+00 | InventoryReserved |               5 |    160.51
+ 2026-12-17 11:17:22+00 | OrderCreated      |             113 |    160.45
+ 2026-12-17 11:17:23+00 | InventoryReserved |               6 |    161.40
+ 2026-12-17 11:17:23+00 | OrderCreated      |             122 |    161.36
+ 2026-12-17 11:17:24+00 | InventoryReserved |               6 |    162.18
+ 2026-12-17 11:17:24+00 | OrderCreated      |             108 |    162.17
+ 2026-12-17 11:17:25+00 | InventoryReserved |               5 |    163.17
+ 2026-12-17 11:17:25+00 | OrderCreated      |             117 |    163.17
+ 2026-12-17 11:17:26+00 | InventoryReserved |               6 |    164.04
+ 2026-12-17 11:17:26+00 | OrderCreated      |             107 |    164.05
+ 2026-12-17 11:17:27+00 | InventoryReserved |               6 |    165.01
+ 2026-12-17 11:17:27+00 | OrderCreated      |             130 |    164.96
+ 2026-12-17 11:17:28+00 | InventoryReserved |               7 |    165.82
+ 2026-12-17 11:17:28+00 | OrderCreated      |             154 |    165.81
+ 2026-12-17 11:17:29+00 | InventoryReserved |               6 |    166.66
+ 2026-12-17 11:17:29+00 | OrderCreated      |             130 |    166.64
+ 2026-12-17 11:17:30+00 | InventoryReserved |               6 |    167.58
+ 2026-12-17 11:17:30+00 | OrderCreated      |             126 |    167.57
+ 2026-12-17 11:17:31+00 | InventoryReserved |               7 |    168.55
+ 2026-12-17 11:17:31+00 | OrderCreated      |             139 |    168.46
+ 2026-12-17 11:17:32+00 | InventoryReserved |               5 |    169.32
+ 2026-12-17 11:17:32+00 | OrderCreated      |             108 |    169.29
+ 2026-12-17 11:17:33+00 | InventoryReserved |               4 |    170.31
+ 2026-12-17 11:17:33+00 | OrderCreated      |              84 |    170.31
+ 2026-12-17 11:17:34+00 | InventoryReserved |               4 |    171.16
+ 2026-12-17 11:17:34+00 | OrderCreated      |              88 |    171.21
+ 2026-12-17 11:17:35+00 | InventoryReserved |               5 |    172.09
+ 2026-12-17 11:17:35+00 | OrderCreated      |             100 |    172.12
+ 2026-12-17 11:17:36+00 | InventoryReserved |               7 |    173.03
+ 2026-12-17 11:17:36+00 | OrderCreated      |             125 |    173.03
+ 2026-12-17 11:17:37+00 | InventoryReserved |               6 |    173.97
+ 2026-12-17 11:17:37+00 | OrderCreated      |             120 |    173.92
+ 2026-12-17 11:17:38+00 | InventoryReserved |               5 |    174.80
+ 2026-12-17 11:17:38+00 | OrderCreated      |             120 |    174.82
+ 2026-12-17 11:17:39+00 | InventoryReserved |               6 |    175.69
+ 2026-12-17 11:17:39+00 | OrderCreated      |             116 |    175.72
+ 2026-12-17 11:17:40+00 | InventoryReserved |               7 |    176.62
+ 2026-12-17 11:17:40+00 | OrderCreated      |             151 |    176.58
+ 2026-12-17 11:17:41+00 | InventoryReserved |               6 |    177.49
+ 2026-12-17 11:17:41+00 | OrderCreated      |             128 |    177.44
+ 2026-12-17 11:17:42+00 | InventoryReserved |               5 |    178.40
+ 2026-12-17 11:17:42+00 | OrderCreated      |             110 |    178.35
+ 2026-12-17 11:17:43+00 | InventoryReserved |               6 |    179.32
+ 2026-12-17 11:17:43+00 | OrderCreated      |             123 |    179.31
+ 2026-12-17 11:17:44+00 | InventoryReserved |               7 |    180.17
+ 2026-12-17 11:17:44+00 | OrderCreated      |             135 |    180.17
+ 2026-12-17 11:17:45+00 | InventoryReserved |               4 |    181.03
+ 2026-12-17 11:17:45+00 | OrderCreated      |             115 |    181.03
+ 2026-12-17 11:17:46+00 | InventoryReserved |               6 |    181.93
+ 2026-12-17 11:17:46+00 | OrderCreated      |             124 |    181.96
+ 2026-12-17 11:17:47+00 | InventoryReserved |               7 |    182.83
+ 2026-12-17 11:17:47+00 | OrderCreated      |             148 |    182.85
+ 2026-12-17 11:17:48+00 | InventoryReserved |               7 |    183.71
+ 2026-12-17 11:17:48+00 | OrderCreated      |             145 |    183.70
+ 2026-12-17 11:17:49+00 | InventoryReserved |               5 |    184.57
+ 2026-12-17 11:17:49+00 | OrderCreated      |             112 |    184.60
+ 2026-12-17 11:17:50+00 | InventoryReserved |               4 |    185.42
+ 2026-12-17 11:17:50+00 | OrderCreated      |              96 |    185.47
+ 2026-12-17 11:17:51+00 | InventoryReserved |               6 |    186.44
+ 2026-12-17 11:17:51+00 | OrderCreated      |             115 |    186.45
+ 2026-12-17 11:17:52+00 | InventoryReserved |               5 |    187.34
+ 2026-12-17 11:17:52+00 | OrderCreated      |             116 |    187.33
+ 2026-12-17 11:17:53+00 | InventoryReserved |               5 |    188.18
+ 2026-12-17 11:17:53+00 | OrderCreated      |             100 |    188.24
+ 2026-12-17 11:17:54+00 | InventoryReserved |               6 |    189.16
+ 2026-12-17 11:17:54+00 | OrderCreated      |             125 |    189.19
+ 2026-12-17 11:17:55+00 | InventoryReserved |               6 |    190.05
+ 2026-12-17 11:17:55+00 | OrderCreated      |             129 |    190.04
+ 2026-12-17 11:17:56+00 | InventoryReserved |               5 |    190.93
+ 2026-12-17 11:17:56+00 | OrderCreated      |             116 |    190.94
+ 2026-12-17 11:17:57+00 | InventoryReserved |               5 |    191.84
+ 2026-12-17 11:17:57+00 | OrderCreated      |             103 |    191.87
+ 2026-12-17 11:17:58+00 | InventoryReserved |               6 |    192.80
+ 2026-12-17 11:17:58+00 | OrderCreated      |             117 |    192.78
+ 2026-12-17 11:17:59+00 | InventoryReserved |               7 |    193.71
+ 2026-12-17 11:17:59+00 | OrderCreated      |             123 |    193.67
+ 2026-12-17 11:18:00+00 | InventoryReserved |               5 |    194.55
+ 2026-12-17 11:18:00+00 | OrderCreated      |             126 |    194.57
+ 2026-12-17 11:18:01+00 | InventoryReserved |               7 |    195.43
+ 2026-12-17 11:18:01+00 | OrderCreated      |             120 |    195.47
+ 2026-12-17 11:18:02+00 | InventoryReserved |               7 |    196.42
+ 2026-12-17 11:18:02+00 | OrderCreated      |             142 |    196.39
+ 2026-12-17 11:18:03+00 | InventoryReserved |               8 |    197.28
+ 2026-12-17 11:18:03+00 | OrderCreated      |             159 |    197.24
+ 2026-12-17 11:18:04+00 | InventoryReserved |               6 |    198.10
+ 2026-12-17 11:18:04+00 | OrderCreated      |             131 |    198.10
+ 2026-12-17 11:18:05+00 | InventoryReserved |               6 |    198.97
+ 2026-12-17 11:18:05+00 | OrderCreated      |             126 |    199.04
+ 2026-12-17 11:18:06+00 | InventoryReserved |               7 |    199.95
+ 2026-12-17 11:18:06+00 | OrderCreated      |             132 |    199.96
+ 2026-12-17 11:18:07+00 | InventoryReserved |               6 |    200.83
+ 2026-12-17 11:18:07+00 | OrderCreated      |             133 |    200.79
+ 2026-12-17 11:18:08+00 | InventoryReserved |               5 |    201.66
+ 2026-12-17 11:18:08+00 | OrderCreated      |             109 |    201.70
+ 2026-12-17 11:18:09+00 | InventoryReserved |               6 |    202.67
+ 2026-12-17 11:18:09+00 | OrderCreated      |             121 |    202.65
+ 2026-12-17 11:18:10+00 | InventoryReserved |               6 |    203.49
+ 2026-12-17 11:18:10+00 | OrderCreated      |             142 |    203.51
+ 2026-12-17 11:18:11+00 | InventoryReserved |               8 |    204.33
+ 2026-12-17 11:18:11+00 | OrderCreated      |             149 |    204.37
+ 2026-12-17 11:18:12+00 | InventoryReserved |               7 |    205.26
+ 2026-12-17 11:18:12+00 | OrderCreated      |             121 |    205.24
+ 2026-12-17 11:18:13+00 | InventoryReserved |               5 |    206.23
+ 2026-12-17 11:18:13+00 | OrderCreated      |             124 |    206.16
+ 2026-12-17 11:18:14+00 | InventoryReserved |               6 |    207.13
+ 2026-12-17 11:18:14+00 | OrderCreated      |             129 |    207.09
+ 2026-12-17 11:18:15+00 | InventoryReserved |               6 |    207.96
+ 2026-12-17 11:18:15+00 | OrderCreated      |             128 |    207.92
+ 2026-12-17 11:18:16+00 | InventoryReserved |               4 |    208.90
+ 2026-12-17 11:18:16+00 | OrderCreated      |              89 |    208.86
+ 2026-12-17 11:18:17+00 | InventoryReserved |               5 |    209.88
+ 2026-12-17 11:18:17+00 | OrderCreated      |              99 |    209.82
+ 2026-12-17 11:18:18+00 | InventoryReserved |             123 |    210.43
+ 2026-12-17 11:18:18+00 | OrderCreated      |              14 |    210.28
+ 2026-12-17 11:18:19+00 | InventoryReserved |             152 |    210.16
+ 2026-12-17 11:18:20+00 | InventoryReserved |             134 |    210.09
+ 2026-12-17 11:18:21+00 | InventoryReserved |             133 |    210.13
+ 2026-12-17 11:18:22+00 | InventoryReserved |             144 |    210.14
+ 2026-12-17 11:18:23+00 | InventoryReserved |             145 |    210.11
+ 2026-12-17 11:18:24+00 | InventoryReserved |             102 |    210.25
+ 2026-12-17 11:18:25+00 | InventoryReserved |              89 |    210.61
+ 2026-12-17 11:18:26+00 | InventoryReserved |             110 |    210.96
+ 2026-12-17 11:18:27+00 | InventoryReserved |             113 |    211.18
+ 2026-12-17 11:18:28+00 | InventoryReserved |             122 |    211.37
+ 2026-12-17 11:18:29+00 | InventoryReserved |             118 |    211.55
+ 2026-12-17 11:18:30+00 | InventoryReserved |             133 |    211.70
+ 2026-12-17 11:18:31+00 | InventoryReserved |             150 |    211.76
+ 2026-12-17 11:18:32+00 | InventoryReserved |             142 |    211.80
+ 2026-12-17 11:18:33+00 | InventoryReserved |             117 |    211.96
+ 2026-12-17 11:18:34+00 | InventoryReserved |             124 |    212.20
+ 2026-12-17 11:18:35+00 | InventoryReserved |             141 |    212.33
+ 2026-12-17 11:18:36+00 | InventoryReserved |             136 |    212.40
+ 2026-12-17 11:18:37+00 | InventoryReserved |             126 |    212.42
+ 2026-12-17 11:18:38+00 | InventoryReserved |             137 |    212.42
+ 2026-12-17 11:18:39+00 | InventoryReserved |             155 |    212.48
+ 2026-12-17 11:18:40+00 | InventoryReserved |             135 |    212.51
+ 2026-12-17 11:18:41+00 | InventoryReserved |             116 |    212.74
+ 2026-12-17 11:18:42+00 | InventoryReserved |              98 |    213.07
+ 2026-12-17 11:18:43+00 | InventoryReserved |             123 |    213.31
+ 2026-12-17 11:18:44+00 | InventoryReserved |             110 |    213.58
+ 2026-12-17 11:18:45+00 | InventoryReserved |             100 |    213.97
+ 2026-12-17 11:18:46+00 | InventoryReserved |             122 |    214.18
+ 2026-12-17 11:18:47+00 | InventoryReserved |             144 |    214.23
+ 2026-12-17 11:18:48+00 | InventoryReserved |             149 |    214.18
+ 2026-12-17 11:18:49+00 | InventoryReserved |             124 |    214.21
+ 2026-12-17 11:18:50+00 | InventoryReserved |             123 |    214.42
+ 2026-12-17 11:18:51+00 | InventoryReserved |             130 |    214.58
+ 2026-12-17 11:18:52+00 | InventoryReserved |             112 |    214.78
+ 2026-12-17 11:18:53+00 | InventoryReserved |              94 |    215.12
+ 2026-12-17 11:18:54+00 | InventoryReserved |             100 |    215.53
+ 2026-12-17 11:18:55+00 | InventoryReserved |             105 |    215.89
+ 2026-12-17 11:18:56+00 | InventoryReserved |             142 |    215.91
+ 2026-12-17 11:18:57+00 | InventoryReserved |             123 |    215.86
+ 2026-12-17 11:18:58+00 | InventoryReserved |              95 |    216.08
+ 2026-12-17 11:18:59+00 | InventoryReserved |             110 |    216.37
+ 2026-12-17 11:19:00+00 | InventoryReserved |             108 |    216.66
+ 2026-12-17 11:19:01+00 | InventoryReserved |             115 |    216.86
+ 2026-12-17 11:19:02+00 | InventoryReserved |             104 |    217.16
+ 2026-12-17 11:19:03+00 | InventoryReserved |             100 |    217.52
+ 2026-12-17 11:19:04+00 | InventoryReserved |              66 |    217.78
+ 2026-12-17 11:19:06+00 | InventoryReserved |             105 |    219.45
+ 2026-12-17 11:19:07+00 | InventoryReserved |             103 |    219.73
+ 2026-12-17 11:19:08+00 | InventoryReserved |             106 |    219.93
+ 2026-12-17 11:19:09+00 | InventoryReserved |             108 |    220.20
+ 2026-12-17 11:19:10+00 | InventoryReserved |             117 |    220.40
+ 2026-12-17 11:19:11+00 | InventoryReserved |              99 |    220.64
+ 2026-12-17 11:19:12+00 | InventoryReserved |             100 |    221.08
+ 2026-12-17 11:19:13+00 | InventoryReserved |             107 |    221.40
+ 2026-12-17 11:19:14+00 | InventoryReserved |             131 |    221.65
+ 2026-12-17 11:19:15+00 | InventoryReserved |             140 |    221.76
+ 2026-12-17 11:19:16+00 | InventoryReserved |             121 |    221.93
+ 2026-12-17 11:19:17+00 | InventoryReserved |             138 |    222.10
+ 2026-12-17 11:19:18+00 | InventoryReserved |             155 |    222.01
+ 2026-12-17 11:19:19+00 | InventoryReserved |             132 |    221.96
+ 2026-12-17 11:19:20+00 | InventoryReserved |             103 |    222.18
+ 2026-12-17 11:19:21+00 | InventoryReserved |             117 |    222.49
+ 2026-12-17 11:19:22+00 | InventoryReserved |             124 |    222.65
+ 2026-12-17 11:19:23+00 | InventoryReserved |             129 |    222.79
+ 2026-12-17 11:19:24+00 | InventoryReserved |             119 |    222.96
+ 2026-12-17 11:19:25+00 | InventoryReserved |             134 |    223.13
+ 2026-12-17 11:19:26+00 | InventoryReserved |             155 |    223.14
+ 2026-12-17 11:19:27+00 | InventoryReserved |             145 |    223.01
+ 2026-12-17 11:19:28+00 | InventoryReserved |             115 |    223.01
+ 2026-12-17 11:19:29+00 | InventoryReserved |             109 |    223.30
+ 2026-12-17 11:19:30+00 | InventoryReserved |             133 |    223.52
+ 2026-12-17 11:19:31+00 | InventoryReserved |             146 |    223.58
+ 2026-12-17 11:19:32+00 | InventoryReserved |             126 |    223.69
+ 2026-12-17 11:19:33+00 | InventoryReserved |             125 |    223.89
+ 2026-12-17 11:19:34+00 | InventoryReserved |             153 |    223.99
+ 2026-12-17 11:19:35+00 | InventoryReserved |             145 |    223.88
+ 2026-12-17 11:19:36+00 | InventoryReserved |             111 |    223.77
+ 2026-12-17 11:19:37+00 | InventoryReserved |             118 |    223.86
+ 2026-12-17 11:19:38+00 | InventoryReserved |             140 |    223.98
+ 2026-12-17 11:19:39+00 | InventoryReserved |             133 |    224.01
+ 2026-12-17 11:19:40+00 | InventoryReserved |             119 |    224.16
+ 2026-12-17 11:19:41+00 | InventoryReserved |              91 |    224.52
+ 2026-12-17 11:19:42+00 | InventoryReserved |             114 |    224.86
+ 2026-12-17 11:19:43+00 | InventoryReserved |             125 |    225.04
+ 2026-12-17 11:19:44+00 | InventoryReserved |             113 |    225.28
+ 2026-12-17 11:19:45+00 | InventoryReserved |              77 |    225.56
+ 2026-12-17 11:19:46+00 | InventoryReserved |             102 |    225.74
+ 2026-12-17 11:19:47+00 | InventoryReserved |             113 |    225.85
+ 2026-12-17 11:19:48+00 | InventoryReserved |             126 |    225.83
+ 2026-12-17 11:19:49+00 | InventoryReserved |             104 |    225.86
+ 2026-12-17 11:19:50+00 | InventoryReserved |             106 |    226.17
+ 2026-12-17 11:19:51+00 | InventoryReserved |             127 |    226.31
+ 2026-12-17 11:19:52+00 | InventoryReserved |             141 |    226.10
+ 2026-12-17 11:19:53+00 | InventoryReserved |             109 |    225.97
+ 2026-12-17 11:19:54+00 | InventoryReserved |              88 |    226.18
+ 2026-12-17 11:19:55+00 | InventoryReserved |             125 |    226.05
+ 2026-12-17 11:19:56+00 | InventoryReserved |             119 |    225.79
+ 2026-12-17 11:19:57+00 | InventoryReserved |             120 |    225.82
+ 2026-12-17 11:19:58+00 | InventoryReserved |              97 |    225.84
+ 2026-12-17 11:19:59+00 | InventoryReserved |             121 |    225.74
+ 2026-12-17 11:20:00+00 | InventoryReserved |             152 |    225.25
+ 2026-12-17 11:20:01+00 | InventoryReserved |             132 |    224.66
+ 2026-12-17 11:20:02+00 | InventoryReserved |             106 |    224.16
+ 2026-12-17 11:20:03+00 | InventoryReserved |             116 |    224.13
+ 2026-12-17 11:20:04+00 | InventoryReserved |             125 |    224.11
+ 2026-12-17 11:20:05+00 | InventoryReserved |             116 |    223.84
+ 2026-12-17 11:20:06+00 | InventoryReserved |             106 |    223.61
+ 2026-12-17 11:20:07+00 | InventoryReserved |             118 |    223.58
+ 2026-12-17 11:20:08+00 | InventoryReserved |             139 |    223.21
+ 2026-12-17 11:20:09+00 | InventoryReserved |             152 |    222.46
+ 2026-12-17 11:20:10+00 | InventoryReserved |             118 |    221.94
+ 2026-12-17 11:20:11+00 | InventoryReserved |             131 |    221.42
+ 2026-12-17 11:20:12+00 | InventoryReserved |             139 |    220.84
+ 2026-12-17 11:20:13+00 | InventoryReserved |             120 |    220.45
+ 2026-12-17 11:20:14+00 | InventoryReserved |             101 |    219.89
+ 2026-12-17 11:20:15+00 | InventoryReserved |             114 |    219.74
+ 2026-12-17 11:20:16+00 | InventoryReserved |             127 |    219.66
+ 2026-12-17 11:20:17+00 | InventoryReserved |             136 |    219.36
+ 2026-12-17 11:20:18+00 | InventoryReserved |             118 |    219.27
+ 2026-12-17 11:20:19+00 | InventoryReserved |             129 |    219.32
+ 2026-12-17 11:20:20+00 | InventoryReserved |             131 |    219.09
+ 2026-12-17 11:20:21+00 | InventoryReserved |             100 |    218.90
+ 2026-12-17 11:20:22+00 | InventoryReserved |              81 |    218.93
+ 2026-12-17 11:20:23+00 | InventoryReserved |              95 |    218.97
+ 2026-12-17 11:20:24+00 | InventoryReserved |             123 |    218.90
+ 2026-12-17 11:20:25+00 | InventoryReserved |             145 |    218.76
+ 2026-12-17 11:20:26+00 | InventoryReserved |             132 |    218.48
+ 2026-12-17 11:20:27+00 | InventoryReserved |             127 |    218.18
+ 2026-12-17 11:20:28+00 | InventoryReserved |             148 |    217.94
+ 2026-12-17 11:20:29+00 | InventoryReserved |             138 |    217.33
+ 2026-12-17 11:20:30+00 | InventoryReserved |             109 |    216.48
+ 2026-12-17 11:20:31+00 | InventoryReserved |             122 |    216.42
+ 2026-12-17 11:20:32+00 | InventoryReserved |             142 |    216.22
+ 2026-12-17 11:20:33+00 | InventoryReserved |             142 |    215.91
+ 2026-12-17 11:20:34+00 | InventoryReserved |             126 |    215.79
+ 2026-12-17 11:20:35+00 | InventoryReserved |             136 |    215.58
+ 2026-12-17 11:20:36+00 | InventoryReserved |             142 |    215.06
+ 2026-12-17 11:20:37+00 | InventoryReserved |             119 |    214.90
+ 2026-12-17 11:20:38+00 | InventoryReserved |             116 |    214.93
+ 2026-12-17 11:20:39+00 | InventoryReserved |             118 |    214.82
+ 2026-12-17 11:20:40+00 | InventoryReserved |             137 |    214.63
+ 2026-12-17 11:20:41+00 | InventoryReserved |             135 |    214.33
+ 2026-12-17 11:20:42+00 | InventoryReserved |             121 |    213.78
+ 2026-12-17 11:20:43+00 | InventoryReserved |             129 |    213.46
+ 2026-12-17 11:20:44+00 | InventoryReserved |             138 |    213.11
+ 2026-12-17 11:20:45+00 | InventoryReserved |             108 |    212.82
+ 2026-12-17 11:20:46+00 | InventoryReserved |             122 |    212.83
+ 2026-12-17 11:20:47+00 | InventoryReserved |             119 |    212.78
+ 2026-12-17 11:20:48+00 | InventoryReserved |             131 |    212.54
+ 2026-12-17 11:20:49+00 | InventoryReserved |             118 |    212.32
+ 2026-12-17 11:20:50+00 | InventoryReserved |             133 |    212.09
+ 2026-12-17 11:20:51+00 | InventoryReserved |             155 |    211.70
+ 2026-12-17 11:20:52+00 | InventoryReserved |             125 |    211.54
+ 2026-12-17 11:20:53+00 | InventoryReserved |             101 |    211.63
+ 2026-12-17 11:20:54+00 | InventoryReserved |             128 |    211.46
+ 2026-12-17 11:20:55+00 | InventoryReserved |             138 |    211.09
+ 2026-12-17 11:20:56+00 | InventoryReserved |             118 |    210.69
+ 2026-12-17 11:20:57+00 | InventoryReserved |             101 |    210.54
+ 2026-12-17 11:20:58+00 | InventoryReserved |             128 |    210.54
+ 2026-12-17 11:20:59+00 | InventoryReserved |             144 |    210.38
+ 2026-12-17 11:21:00+00 | InventoryReserved |             140 |    210.03
+ 2026-12-17 11:21:01+00 | InventoryReserved |             114 |    209.84
+ 2026-12-17 11:21:02+00 | InventoryReserved |             126 |    209.65
+ 2026-12-17 11:21:03+00 | InventoryReserved |             145 |    208.73
+ 2026-12-17 11:21:04+00 | InventoryReserved |             122 |    208.13
+ 2026-12-17 11:21:05+00 | InventoryReserved |              98 |    208.05
+ 2026-12-17 11:21:06+00 | InventoryReserved |             129 |    207.91
+ 2026-12-17 11:21:07+00 | InventoryReserved |             155 |    207.44
+ 2026-12-17 11:21:08+00 | InventoryReserved |             128 |    207.21
+ 2026-12-17 11:21:09+00 | InventoryReserved |             124 |    206.97
+ 2026-12-17 11:21:10+00 | InventoryReserved |             142 |    206.62
+ 2026-12-17 11:21:11+00 | InventoryReserved |             142 |    206.28
+ 2026-12-17 11:21:12+00 | InventoryReserved |             106 |    206.02
+ 2026-12-17 11:21:13+00 | InventoryReserved |              99 |    206.14
+ 2026-12-17 11:21:14+00 | InventoryReserved |             113 |    206.34
+ 2026-12-17 11:21:15+00 | InventoryReserved |             134 |    206.19
+ 2026-12-17 11:21:16+00 | InventoryReserved |             110 |    205.79
+ 2026-12-17 11:21:17+00 | InventoryReserved |             102 |    205.64
+ 2026-12-17 11:21:18+00 | InventoryReserved |             118 |    205.43
+ 2026-12-17 11:21:19+00 | InventoryReserved |             143 |    204.96
+ 2026-12-17 11:21:20+00 | InventoryReserved |             122 |    204.70
+ 2026-12-17 11:21:21+00 | InventoryReserved |              93 |    204.54
+ 2026-12-17 11:21:22+00 | InventoryReserved |              92 |    204.49
+ 2026-12-17 11:21:23+00 | InventoryReserved |              97 |    204.51
+ 2026-12-17 11:21:24+00 | InventoryReserved |             109 |    204.50
+ 2026-12-17 11:21:25+00 | InventoryReserved |              94 |    204.48
+ 2026-12-17 11:21:26+00 | InventoryReserved |             124 |    204.41
+ 2026-12-17 11:21:27+00 | InventoryReserved |             125 |    204.36
+ 2026-12-17 11:21:28+00 | InventoryReserved |             125 |    204.32
+ 2026-12-17 11:21:29+00 | InventoryReserved |              87 |    204.32
+ 2026-12-17 11:21:30+00 | InventoryReserved |              93 |    204.42
+ 2026-12-17 11:21:31+00 | InventoryReserved |             117 |    204.42
+ 2026-12-17 11:21:32+00 | InventoryReserved |             118 |    204.31
+ 2026-12-17 11:21:33+00 | InventoryReserved |             106 |    204.10
+ 2026-12-17 11:21:34+00 | InventoryReserved |             100 |    204.13
+ 2026-12-17 11:21:35+00 | InventoryReserved |             139 |    204.13
+ 2026-12-17 11:21:36+00 | InventoryReserved |             140 |    203.82
+ 2026-12-17 11:21:37+00 | InventoryReserved |             114 |    203.50
+ 2026-12-17 11:21:38+00 | InventoryReserved |             110 |    203.50
+ 2026-12-17 11:21:39+00 | InventoryReserved |             128 |    203.21
+ 2026-12-17 11:21:40+00 | InventoryReserved |             123 |    202.62
+ 2026-12-17 11:21:41+00 | InventoryReserved |             119 |    202.46
+ 2026-12-17 11:21:42+00 | InventoryReserved |              90 |    202.59
+ 2026-12-17 11:21:43+00 | InventoryReserved |             119 |    202.62
+ 2026-12-17 11:21:44+00 | InventoryReserved |             126 |    202.37
+ 2026-12-17 11:21:45+00 | InventoryReserved |             114 |    202.27
+ 2026-12-17 11:21:46+00 | InventoryReserved |              98 |    202.28
+ 2026-12-17 11:21:47+00 | InventoryReserved |             124 |    201.71
+ 2026-12-17 11:21:48+00 | InventoryReserved |             125 |    201.14
+ 2026-12-17 11:21:49+00 | InventoryReserved |             110 |    200.76
+ 2026-12-17 11:21:50+00 | InventoryReserved |             109 |    200.58
+ 2026-12-17 11:21:51+00 | InventoryReserved |             132 |    200.42
+ 2026-12-17 11:21:52+00 | InventoryReserved |             121 |    200.24
+ 2026-12-17 11:21:53+00 | InventoryReserved |             111 |    200.08
+ 2026-12-17 11:21:54+00 | InventoryReserved |             107 |    199.96
+ 2026-12-17 11:21:55+00 | InventoryReserved |             132 |    199.76
+ 2026-12-17 11:21:56+00 | InventoryReserved |             120 |    199.52
+ 2026-12-17 11:21:57+00 | InventoryReserved |             109 |    199.44
+ 2026-12-17 11:21:58+00 | InventoryReserved |             114 |    199.42
+ 2026-12-17 11:21:59+00 | InventoryReserved |             132 |    199.33
+ 2026-12-17 11:22:00+00 | InventoryReserved |             140 |    198.92
+ 2026-12-17 11:22:01+00 | InventoryReserved |             126 |    198.34
+ 2026-12-17 11:22:02+00 | InventoryReserved |             126 |    197.95
+ 2026-12-17 11:22:03+00 | InventoryReserved |             136 |    197.28
+ 2026-12-17 11:22:04+00 | InventoryReserved |             141 |    196.82
+ 2026-12-17 11:22:05+00 | InventoryReserved |             109 |    196.73
+ 2026-12-17 11:22:06+00 | InventoryReserved |             100 |    196.73
+ 2026-12-17 11:22:07+00 | InventoryReserved |             110 |    196.64
+ 2026-12-17 11:22:08+00 | InventoryReserved |             114 |    196.57
+ 2026-12-17 11:22:09+00 | InventoryReserved |             118 |    196.09
+ 2026-12-17 11:22:10+00 | InventoryReserved |             125 |    195.41
+ 2026-12-17 11:22:11+00 | InventoryReserved |             133 |    194.93
+ 2026-12-17 11:22:12+00 | InventoryReserved |             103 |    194.87
+ 2026-12-17 11:22:13+00 | InventoryReserved |              76 |    194.71
+ 2026-12-17 11:22:14+00 | InventoryReserved |              93 |    194.58
+ 2026-12-17 11:22:15+00 | InventoryReserved |             106 |    194.43
+ 2026-12-17 11:22:16+00 | InventoryReserved |             117 |    194.18
+ 2026-12-17 11:22:17+00 | InventoryReserved |             113 |    193.71
+ 2026-12-17 11:22:18+00 | InventoryReserved |             104 |    193.44
+ 2026-12-17 11:22:19+00 | InventoryReserved |               5 |    194.34
+ 2026-12-17 11:22:20+00 | InventoryReserved |             136 |    194.05
+ 2026-12-17 11:22:21+00 | InventoryReserved |             108 |    193.54
+ 2026-12-17 11:22:22+00 | InventoryReserved |             106 |    193.28
+ 2026-12-17 11:22:23+00 | InventoryReserved |             105 |    193.02
+ 2026-12-17 11:22:24+00 | InventoryReserved |             105 |    192.77
+ 2026-12-17 11:22:25+00 | InventoryReserved |             113 |    192.31
+ 2026-12-17 11:22:26+00 | InventoryReserved |             112 |    192.05
+ 2026-12-17 11:22:27+00 | InventoryReserved |              44 |    191.99
+(694 rows)
+
