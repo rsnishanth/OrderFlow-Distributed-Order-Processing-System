@@ -23,6 +23,12 @@ public class InventoryEventListener {
             groupId = "${spring.kafka.consumer.group-id}"
     )
     public void handleOrderCreated(OrderCreatedEvent event) {
+        if (event == null
+                || event.orderId() == null
+                || event.productId() == null
+                || event.productId().isBlank()) {
+            throw new IllegalArgumentException("Invalid OrderCreatedEvent payload: orderId and productId are required");
+        }
         log.info("Received OrderCreatedEvent for orderId={}, productId={}, quantity={}, idempotencyKey={}",
                 event.orderId(), event.productId(), event.quantity(), event.idempotencyKey());
         try {

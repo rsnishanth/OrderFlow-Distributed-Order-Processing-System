@@ -24,14 +24,26 @@ public class OrderStatusListener {
 
     @KafkaHandler
     public void handleInventoryReserved(InventoryReservedEvent event) {
+        if (event == null || event.orderId() == null) {
+            throw new IllegalArgumentException("Invalid InventoryReservedEvent payload: orderId is required");
+        }
         log.info("Received InventoryReservedEvent for orderId={}", event.orderId());
         orderService.confirmOrder(event.orderId());
     }
 
     @KafkaHandler
     public void handleInventoryReservationFailed(InventoryReservationFailedEvent event) {
+        if (event == null || event.orderId() == null) {
+            throw new IllegalArgumentException("Invalid InventoryReservationFailedEvent payload: orderId is required");
+        }
         log.info("Received InventoryReservationFailedEvent for orderId={}, reason={}",
                 event.orderId(), event.reason());
         orderService.cancelOrder(event.orderId(), event.reason());
+    }
+
+    @KafkaHandler(isDefault = true)
+    public void handleUnsupportedPayload(Object payload) {
+        String payloadType = payload == null ? "null" : payload.getClass().getName();
+        throw new IllegalArgumentException("Unsupported payload type on inventory.results: " + payloadType);
     }
 }
