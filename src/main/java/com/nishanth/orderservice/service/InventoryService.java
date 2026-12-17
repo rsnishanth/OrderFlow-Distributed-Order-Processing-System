@@ -1,10 +1,16 @@
 package com.nishanth.orderservice.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.nishanth.orderservice.event.InventoryReservationFailedEvent;
+import com.nishanth.orderservice.event.InventoryReservedEvent;
 import com.nishanth.orderservice.model.Inventory;
 import com.nishanth.orderservice.model.OutboxEvent;
 import com.nishanth.orderservice.model.ProcessedEvent;
 import com.nishanth.orderservice.repository.InventoryRepository;
+import com.nishanth.orderservice.repository.OutboxRepository;
 import com.nishanth.orderservice.repository.ProcessedEventRepository;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,14 +18,26 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class InventoryService {
 
+    public enum ReservationOutcome {
+        RESERVED,
+        FAILED,
+        DUPLICATE
+    }
+
     private final InventoryRepository inventoryRepository;
     private final ProcessedEventRepository processedEventRepository;
+    private final OutboxRepository outboxRepository;
+    private final ObjectMapper objectMapper;
 
     public InventoryService(
             InventoryRepository inventoryRepository,
-            ProcessedEventRepository processedEventRepository) {
+            ProcessedEventRepository processedEventRepository,
+            OutboxRepository outboxRepository,
+            ObjectMapper objectMapper) {
         this.inventoryRepository = inventoryRepository;
         this.processedEventRepository = processedEventRepository;
+        this.outboxRepository = outboxRepository;
+        this.objectMapper = objectMapper;
     }
 
     @Transactional
@@ -40,14 +58,64 @@ public class InventoryService {
     }
 
     @Transactional
-    public boolean reserveForOrder(UUID orderId, String productId, int quantity) {
+    public ReservationOutcome reserveForOrder(UUID orderId, String productId, int quantity) {
         String eventId = ProcessedEvent.orderCreatedEventId(orderId);
         if (processedEventRepository.existsById(eventId)) {
-            return false;
+            return ReservationOutcome.DUPLICATE;
         }
 
         processedEventRepository.saveAndFlush(new ProcessedEvent(eventId, OutboxEvent.EVENT_TYPE_ORDER_CREATED));
-        reserve(productId, quantity);
-        return true;
+
+        if (quantity <= 0) {
+            saveFailureOutbox(orderId, "Quantity must be at least 1");
+            return ReservationOutcome.FAILED;
+        }
+
+        Optional<Inventory> optionalInventory = inventoryRepository.findById(productId);
+        if (optionalInventory.isEmpty()) {
+            saveFailureOutbox(orderId, "Inventory not found for product: " + productId);
+            return ReservationOutcome.FAILED;
+        }
+
+        Inventory inventory = optionalInventory.get();
+        if (inventory.getAvailableQuantity() < quantity) {
+            saveFailureOutbox(orderId, "Insufficient stock for product: " + productId);
+            return ReservationOutcome.FAILED;
+        }
+
+        inventory.setAvailableQuantity(inventory.getAvailableQuantity() - quantity);
+        inventoryRepository.saveAndFlush(inventory);
+
+        saveReservedOutbox(orderId);
+        return ReservationOutcome.RESERVED;
+    }
+
+    private void saveReservedOutbox(UUID orderId) {
+        InventoryReservedEvent event = new InventoryReservedEvent(orderId);
+        String payload = serializeEvent(event, orderId);
+        outboxRepository.save(new OutboxEvent(
+                orderId.toString(),
+                OutboxEvent.EVENT_TYPE_INVENTORY_RESERVED,
+                payload
+        ));
+    }
+
+    private void saveFailureOutbox(UUID orderId, String reason) {
+        InventoryReservationFailedEvent event = new InventoryReservationFailedEvent(orderId, reason);
+        String payload = serializeEvent(event, orderId);
+        outboxRepository.save(new OutboxEvent(
+                orderId.toString(),
+                OutboxEvent.EVENT_TYPE_INVENTORY_RESERVATION_FAILED,
+                payload
+        ));
+    }
+
+    private String serializeEvent(Object event, UUID orderId) {
+        try {
+            return objectMapper.writeValueAsString(event);
+        } catch (JsonProcessingException ex) {
+            throw new IllegalStateException(
+                    "Failed to serialize " + event.getClass().getSimpleName() + " for orderId=" + orderId, ex);
+        }
     }
 }

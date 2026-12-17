@@ -8,12 +8,16 @@ import com.nishanth.orderservice.model.OrderStatus;
 import com.nishanth.orderservice.repository.OrderRepository;
 import java.util.Optional;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class OrderService {
+
+    private static final Logger log = LoggerFactory.getLogger(OrderService.class);
 
     public record CreateOrderResult(OrderResponse order, boolean created) {
     }
@@ -62,5 +66,36 @@ public class OrderService {
         Order order = orderRepository.findById(id)
                 .orElseThrow(() -> new OrderNotFoundException(id));
         return OrderResponse.from(order);
+    }
+
+    @Transactional
+    public boolean confirmOrder(UUID orderId) {
+        return transitionPendingOrder(orderId, OrderStatus.CONFIRMED, null);
+    }
+
+    @Transactional
+    public boolean cancelOrder(UUID orderId, String reason) {
+        return transitionPendingOrder(orderId, OrderStatus.CANCELLED, reason);
+    }
+
+    private boolean transitionPendingOrder(UUID orderId, OrderStatus targetStatus, String reason) {
+        int updated = orderRepository.updateStatusIfCurrent(orderId, OrderStatus.PENDING, targetStatus);
+        if (updated > 0) {
+            if (reason != null && !reason.isBlank()) {
+                log.info("Order {} transitioned from PENDING to {} (reason={})", orderId, targetStatus, reason);
+            } else {
+                log.info("Order {} transitioned from PENDING to {}", orderId, targetStatus);
+            }
+            return true;
+        }
+
+        Optional<Order> existingOrder = orderRepository.findById(orderId);
+        if (existingOrder.isPresent()) {
+            log.info("Ignoring transition to {} for orderId={} because current status is {}",
+                    targetStatus, orderId, existingOrder.get().getStatus());
+        } else {
+            log.warn("Ignoring transition to {} because orderId={} was not found", targetStatus, orderId);
+        }
+        return false;
     }
 }

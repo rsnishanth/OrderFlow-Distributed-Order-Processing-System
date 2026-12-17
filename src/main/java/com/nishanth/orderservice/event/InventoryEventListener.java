@@ -26,19 +26,17 @@ public class InventoryEventListener {
         log.info("Received OrderCreatedEvent for orderId={}, productId={}, quantity={}, idempotencyKey={}",
                 event.orderId(), event.productId(), event.quantity(), event.idempotencyKey());
         try {
-            boolean reserved = inventoryService.reserveForOrder(
+            InventoryService.ReservationOutcome outcome = inventoryService.reserveForOrder(
                     event.orderId(), event.productId(), event.quantity());
-            if (reserved) {
-                log.info("Reserved inventory for orderId={}, productId={}, quantity={}",
+            switch (outcome) {
+                case RESERVED -> log.info("Reserved inventory for orderId={}, productId={}, quantity={}",
                         event.orderId(), event.productId(), event.quantity());
-            } else {
-                log.info("Duplicate OrderCreatedEvent ignored for orderId={}", event.orderId());
+                case FAILED -> log.warn("Inventory reservation failed for orderId={}, productId={}, quantity={}",
+                        event.orderId(), event.productId(), event.quantity());
+                case DUPLICATE -> log.info("Duplicate OrderCreatedEvent ignored for orderId={}", event.orderId());
             }
         } catch (DataIntegrityViolationException ex) {
             log.info("Concurrent duplicate OrderCreatedEvent ignored for orderId={}", event.orderId());
-        } catch (IllegalArgumentException | IllegalStateException ex) {
-            log.warn("Inventory reservation failed for orderId={}, productId={}, quantity={}: {}",
-                    event.orderId(), event.productId(), event.quantity(), ex.getMessage());
         }
     }
 }
