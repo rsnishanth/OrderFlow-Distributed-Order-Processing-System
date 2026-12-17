@@ -144,3 +144,13 @@ docker exec order-service-kafka /opt/kafka/bin/kafka-console-consumer.sh \
   --property print.headers=true \
   --property print.key=true
 ```
+
+## Load & Duplicate Idempotency Tests (Phase 9)
+
+Local `k6` runs (`grafana/k6` Docker fallback, `k6 v2.4.0`, against unmodified default Tomcat/Hikari settings on one machine) using `benchmarks/k6-order-throughput.js` and `benchmarks/k6-order-duplicates.js` against `POST /api/orders` (`prod-load-1`, seeded with `1,000,000` units):
+
+- **Sustained throughput (`20` VUs, `60s`, unique `Idempotency-Key` per request):** `41,547` requests (`692.10 req/s`), `41,547` x `201 Created`, `0` x `200 OK`, `0` errors; latency `p50 26.10 ms`, `p95 45.24 ms`, `p99 66.44 ms`. The synchronous HTTP write path ran ahead of the single-threaded outbox poller and single-partition Kafka consumers; all `41,547` orders (`83,094` outbox events) drained to `CONFIRMED` with `0` consumer lag and `0` new DLT records in `653.25 s` total elapsed time (`prod-load-1` stock decreased by `41,547` to `958,453`).
+- **Concurrent duplicate idempotency (`50` VUs, `10,000` requests across `100` shared keys, `100` requests/key):** `100` x `201 Created`, `9,900` x `200 OK` replays, `0` errors (`1,576.72 req/s`, `p50 24.98 ms`, `p95 60.84 ms`, `p99 147.98 ms`). PostgreSQL verified `100` rows in `orders` (`100` distinct keys, `0` keys with `COUNT(*) <> 1`), `100` `OrderCreated` + `100` `InventoryReserved` outbox rows, `100` `CONFIRMED` orders, `0` consumer lag, `0` new DLT records, and `prod-load-1` stock decreased by `100` (`1,000,000` -> `999,900`).
+- **Limitations:** Single-machine co-located loopback run against single-node Postgres and 1-partition Kafka topics over a short synthetic workload (`quantity: 1`, ample stock); HTTP ingestion rate measures synchronous writes to `orders` + `outbox_events` rather than end-to-end confirmation throughput.
+
+Full environment details, exact commands, raw `k6` summaries, PostgreSQL verification queries, and Kafka consumer-group lag output: [benchmarks/phase9-load-results.md](benchmarks/phase9-load-results.md).
