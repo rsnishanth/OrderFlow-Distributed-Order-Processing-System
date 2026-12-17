@@ -2,6 +2,7 @@ package com.nishanth.orderservice.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -15,6 +16,7 @@ import com.nishanth.orderservice.model.ProcessedEvent;
 import com.nishanth.orderservice.repository.InventoryRepository;
 import com.nishanth.orderservice.repository.OutboxRepository;
 import com.nishanth.orderservice.repository.ProcessedEventRepository;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -73,7 +75,9 @@ class InventoryServiceTest {
         String eventId = ProcessedEvent.orderCreatedEventId(orderId);
         Inventory inventory = new Inventory("prod-1", 10);
 
-        when(processedEventRepository.existsById(eventId)).thenReturn(false);
+        when(processedEventRepository.insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), any(Instant.class)))
+                .thenReturn(1);
         when(inventoryRepository.findById("prod-1")).thenReturn(Optional.of(inventory));
 
         InventoryService.ReservationOutcome outcome = inventoryService.reserveForOrder(orderId, "prod-1", 3);
@@ -81,11 +85,12 @@ class InventoryServiceTest {
         assertThat(outcome).isEqualTo(InventoryService.ReservationOutcome.RESERVED);
         assertThat(inventory.getAvailableQuantity()).isEqualTo(7);
 
-        ArgumentCaptor<ProcessedEvent> processedCaptor = ArgumentCaptor.forClass(ProcessedEvent.class);
-        verify(processedEventRepository).saveAndFlush(processedCaptor.capture());
-        assertThat(processedCaptor.getValue().getEventId()).isEqualTo(eventId);
-        assertThat(processedCaptor.getValue().getEventType()).isEqualTo(OutboxEvent.EVENT_TYPE_ORDER_CREATED);
-        verify(inventoryRepository).saveAndFlush(inventory);
+        ArgumentCaptor<Instant> processedAtCaptor = ArgumentCaptor.forClass(Instant.class);
+        verify(processedEventRepository).insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), processedAtCaptor.capture());
+        assertThat(processedAtCaptor.getValue()).isNotNull();
+        verify(inventoryRepository).save(inventory);
+        verify(inventoryRepository, never()).saveAndFlush(any(Inventory.class));
 
         ArgumentCaptor<OutboxEvent> outboxCaptor = ArgumentCaptor.forClass(OutboxEvent.class);
         verify(outboxRepository).save(outboxCaptor.capture());
@@ -107,14 +112,17 @@ class InventoryServiceTest {
         String eventId = ProcessedEvent.orderCreatedEventId(orderId);
         Inventory inventory = new Inventory("prod-1", 2);
 
-        when(processedEventRepository.existsById(eventId)).thenReturn(false);
+        when(processedEventRepository.insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), any(Instant.class)))
+                .thenReturn(1);
         when(inventoryRepository.findById("prod-1")).thenReturn(Optional.of(inventory));
 
         InventoryService.ReservationOutcome outcome = inventoryService.reserveForOrder(orderId, "prod-1", 5);
 
         assertThat(outcome).isEqualTo(InventoryService.ReservationOutcome.FAILED);
         assertThat(inventory.getAvailableQuantity()).isEqualTo(2);
-        verify(processedEventRepository).saveAndFlush(any(ProcessedEvent.class));
+        verify(processedEventRepository).insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), any(Instant.class));
         verify(inventoryRepository, never()).save(any(Inventory.class));
         verify(inventoryRepository, never()).saveAndFlush(any(Inventory.class));
 
@@ -137,13 +145,16 @@ class InventoryServiceTest {
         UUID orderId = UUID.randomUUID();
         String eventId = ProcessedEvent.orderCreatedEventId(orderId);
 
-        when(processedEventRepository.existsById(eventId)).thenReturn(false);
+        when(processedEventRepository.insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), any(Instant.class)))
+                .thenReturn(1);
         when(inventoryRepository.findById("missing-prod")).thenReturn(Optional.empty());
 
         InventoryService.ReservationOutcome outcome = inventoryService.reserveForOrder(orderId, "missing-prod", 1);
 
         assertThat(outcome).isEqualTo(InventoryService.ReservationOutcome.FAILED);
-        verify(processedEventRepository).saveAndFlush(any(ProcessedEvent.class));
+        verify(processedEventRepository).insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), any(Instant.class));
         verify(inventoryRepository, never()).save(any(Inventory.class));
         verify(inventoryRepository, never()).saveAndFlush(any(Inventory.class));
 
@@ -165,11 +176,15 @@ class InventoryServiceTest {
         UUID orderId = UUID.randomUUID();
         String eventId = ProcessedEvent.orderCreatedEventId(orderId);
 
-        when(processedEventRepository.existsById(eventId)).thenReturn(true);
+        when(processedEventRepository.insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), any(Instant.class)))
+                .thenReturn(0);
 
         InventoryService.ReservationOutcome outcome = inventoryService.reserveForOrder(orderId, "prod-1", 3);
 
         assertThat(outcome).isEqualTo(InventoryService.ReservationOutcome.DUPLICATE);
+        verify(processedEventRepository).insertIfAbsent(
+                eq(eventId), eq(OutboxEvent.EVENT_TYPE_ORDER_CREATED), any(Instant.class));
         verify(processedEventRepository, never()).saveAndFlush(any(ProcessedEvent.class));
         verify(inventoryRepository, never()).findById(any());
         verify(inventoryRepository, never()).save(any(Inventory.class));

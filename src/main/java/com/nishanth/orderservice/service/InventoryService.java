@@ -10,6 +10,7 @@ import com.nishanth.orderservice.model.ProcessedEvent;
 import com.nishanth.orderservice.repository.InventoryRepository;
 import com.nishanth.orderservice.repository.OutboxRepository;
 import com.nishanth.orderservice.repository.ProcessedEventRepository;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
@@ -64,11 +65,11 @@ public class InventoryService {
     @Transactional
     public ReservationOutcome reserveForOrder(UUID orderId, String productId, int quantity) {
         String eventId = ProcessedEvent.orderCreatedEventId(orderId);
-        if (processedEventRepository.existsById(eventId)) {
+        int inserted = processedEventRepository.insertIfAbsent(
+                eventId, OutboxEvent.EVENT_TYPE_ORDER_CREATED, Instant.now());
+        if (inserted == 0) {
             return ReservationOutcome.DUPLICATE;
         }
-
-        processedEventRepository.saveAndFlush(new ProcessedEvent(eventId, OutboxEvent.EVENT_TYPE_ORDER_CREATED));
 
         if (quantity <= 0) {
             saveFailureOutbox(orderId, "Quantity must be at least 1");
@@ -88,7 +89,7 @@ public class InventoryService {
         }
 
         inventory.setAvailableQuantity(inventory.getAvailableQuantity() - quantity);
-        inventoryRepository.saveAndFlush(inventory);
+        inventoryRepository.save(inventory);
 
         saveReservedOutbox(orderId);
         productCacheService.evictAfterCommit(productId);
