@@ -1,22 +1,42 @@
-# OrderFlow — Order Service
+# OrderFlow
 
-## Quick Start & API Examples
+OrderFlow is an order processing system built with Spring Boot. It uses Java 21, Spring Boot, PostgreSQL, Kafka, Redis, and Docker. Orders flow through `POST /api/orders` -> transactional outbox -> Kafka -> inventory reservation -> order `CONFIRMED` or `CANCELLED`.
 
-### 1. Start PostgreSQL, Kafka, and Redis
+## Prerequisites
+
+- Java 21
+- Docker Desktop
+- Git
+
+Use `./mvnw` on macOS/Linux and `.\mvnw` on Windows PowerShell for Maven Wrapper commands.
+
+## Quick Start
+
+### Start PostgreSQL, Kafka, and Redis
 
 ```bash
 docker compose up -d
 ```
 
-### 2. Run the Application
+### Run the Application
+
+macOS/Linux:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
+Windows PowerShell:
+
+```powershell
+.\mvnw spring-boot:run
+```
+
 The service starts on `http://localhost:8080`.
 
-### 3. Create an Order
+## API Examples
+
+### Create an Order
 
 ```bash
 curl -i -X POST http://localhost:8080/api/orders \
@@ -41,7 +61,7 @@ Expected response (`201 Created`):
 }
 ```
 
-### 4. Fetch an Order by ID
+### Fetch an Order by ID
 
 Replace `<order-id>` with the `id` returned from the previous step:
 
@@ -62,7 +82,7 @@ Expected response (`200 OK`):
 }
 ```
 
-### 5. Send an Invalid Request (`quantity: 0`)
+### Send an Invalid Request (`quantity: 0`)
 
 ```bash
 curl -i -X POST http://localhost:8080/api/orders \
@@ -89,7 +109,7 @@ Expected response (`400 Bad Request`):
 }
 ```
 
-### 6. Fetch Product Inventory (Redis Cache-Aside)
+### Fetch Product Inventory
 
 Seed a product row in PostgreSQL:
 
@@ -112,11 +132,18 @@ Expected response (`200 OK`):
 }
 ```
 
+## Order Status Flow
+
+Orders are created in `PENDING` status and transition asynchronously after inventory reservation:
+
+- `PENDING` -> `CONFIRMED` when inventory is reserved.
+- `PENDING` -> `CANCELLED` when inventory reservation fails due to insufficient stock or a missing product.
+
+## Redis Cache-Aside
+
 First read queries PostgreSQL and populates Redis (`products::prod-bench-1`, JSON-serialized, 5-minute TTL). Subsequent reads hit Redis directly, inventory reservations evict the key after commit, and Redis outages fall back transparently to PostgreSQL.
 
-## Redis Cache Benchmark (Phase 7)
-
-Local sequential benchmark (`100` warmup + `1,000` measured `GET /api/products/prod-bench-1` requests, concurrency `1`, three alternating before/after pairs, on one machine with the client and server co-located; numbers vary between runs) using `benchmarks/product-read-benchmark.ps1`:
+Local sequential benchmark (`100` warmup + `1,000` measured `GET /api/products/prod-bench-1` requests, concurrency `1`, three alternating before/after pairs, on one machine with the client and server co-located; numbers vary between runs) using [benchmarks/product-read-benchmark.ps1](benchmarks/product-read-benchmark.ps1):
 
 - **p50:** cache OFF `3.264` to `4.099 ms`, cache ON `2.349` to `2.617 ms` (`-28.03%` to `-36.16%`)
 - **p95:** cache OFF `5.719` to `6.180 ms`, cache ON `4.034` to `4.647 ms` (`-24.81%` to `-31.89%`)
@@ -125,7 +152,7 @@ Local sequential benchmark (`100` warmup + `1,000` measured `GET /api/products/p
 
 Full environment details, commands, percentile tables, and raw output: [benchmarks/phase7-redis-cache-results.md](benchmarks/phase7-redis-cache-results.md).
 
-## Dead-Letter Topics & Poison-Pill Handling (Phase 8)
+## Dead-Letter Handling
 
 Kafka consumers (`orders.created`, `inventory.results`) use `ErrorHandlingDeserializer` and a `DefaultErrorHandler` backed by `DeadLetterPublishingRecoverer`:
 
@@ -145,12 +172,42 @@ docker exec order-service-kafka /opt/kafka/bin/kafka-console-consumer.sh \
   --property print.key=true
 ```
 
-## Load & Duplicate Idempotency Tests (Phase 9)
+## Load Testing
 
-Local `k6` runs (`grafana/k6` Docker fallback, `k6 v2.4.0`, against unmodified default Tomcat/Hikari settings on one machine) using `benchmarks/k6-order-throughput.js` and `benchmarks/k6-order-duplicates.js` against `POST /api/orders` (`prod-load-1`, seeded with `1,000,000` units):
+Local `k6` runs (`grafana/k6` Docker fallback, `k6 v2.4.0`, against unmodified default Tomcat/Hikari settings on one machine) using [benchmarks/k6-order-throughput.js](benchmarks/k6-order-throughput.js) and [benchmarks/k6-order-duplicates.js](benchmarks/k6-order-duplicates.js) against `POST /api/orders` (`prod-load-1`, seeded with `1,000,000` units):
 
-- **Sustained throughput (`20` VUs, `60s`, unique `Idempotency-Key` per request):** `41,547` requests (`692.10 req/s`), `41,547` x `201 Created`, `0` x `200 OK`, `0` errors; latency `p50 26.10 ms`, `p95 45.24 ms`, `p99 66.44 ms`. The synchronous HTTP write path ran ahead of the single-threaded outbox poller and single-partition Kafka consumers; all `41,547` orders (`83,094` outbox events) drained to `CONFIRMED` with `0` consumer lag and `0` new DLT records in `653.25 s` total elapsed time (`prod-load-1` stock decreased by `41,547` to `958,453`).
-- **Concurrent duplicate idempotency (`50` VUs, `10,000` requests across `100` shared keys, `100` requests/key):** `100` x `201 Created`, `9,900` x `200 OK` replays, `0` errors (`1,576.72 req/s`, `p50 24.98 ms`, `p95 60.84 ms`, `p99 147.98 ms`). PostgreSQL verified `100` rows in `orders` (`100` distinct keys, `0` keys with `COUNT(*) <> 1`), `100` `OrderCreated` + `100` `InventoryReserved` outbox rows, `100` `CONFIRMED` orders, `0` consumer lag, `0` new DLT records, and `prod-load-1` stock decreased by `100` (`1,000,000` -> `999,900`).
-- **Limitations:** Single-machine co-located loopback run against single-node Postgres and 1-partition Kafka topics over a short synthetic workload (`quantity: 1`, ample stock); HTTP ingestion rate measures synchronous writes to `orders` + `outbox_events` rather than end-to-end confirmation throughput.
+| Scenario | Requests | Status split | Latency p50/p95/p99 | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| Sustained throughput (`20` VUs, `60s`, unique `Idempotency-Key` per request) | `41,547` (`692.10 req/s`) | `41,547` x `201 Created`, `0` x `200 OK`, `0` errors | `26.10 ms` / `45.24 ms` / `66.44 ms` | Synchronous HTTP write path ran ahead of the single-threaded outbox poller and single-partition Kafka consumers; all `41,547` orders (`83,094` outbox events) drained to `CONFIRMED` with `0` consumer lag and `0` new DLT records in `653.25 s` total elapsed time (`prod-load-1` stock decreased by `41,547` to `958,453`). |
+| Concurrent duplicate idempotency (`50` VUs, `100` shared keys, `100` requests/key) | `10,000` (`1,576.72 req/s`) | `100` x `201 Created`, `9,900` x `200 OK` replays, `0` errors | `24.98 ms` / `60.84 ms` / `147.98 ms` | PostgreSQL verified `100` rows in `orders` (`100` distinct keys, `0` keys with `COUNT(*) <> 1`), `100` `OrderCreated` + `100` `InventoryReserved` outbox rows, `100` `CONFIRMED` orders, `0` consumer lag, `0` new DLT records, and `prod-load-1` stock decreased by `100` (`1,000,000` -> `999,900`). |
+
+**Limitations:** Single-machine co-located loopback run against single-node Postgres and 1-partition Kafka topics over a short synthetic workload (`quantity: 1`, ample stock); HTTP ingestion rate measures synchronous writes to `orders` + `outbox_events` rather than end-to-end confirmation throughput.
 
 Full environment details, exact commands, raw `k6` summaries, PostgreSQL verification queries, and Kafka consumer-group lag output: [benchmarks/phase9-load-results.md](benchmarks/phase9-load-results.md).
+
+## Known Limitations
+
+- The outbox publisher is single-threaded and publishes one row at a time; in the measured throughput run, draining `41,547` orders took `653.25 s`.
+- Single-node deployment (one application instance, single-node PostgreSQL, Kafka, and Redis).
+- One partition per Kafka topic.
+- All benchmarks were run on one machine over loopback.
+
+## Run Tests
+
+macOS/Linux:
+
+```bash
+./mvnw test
+```
+
+Windows PowerShell:
+
+```powershell
+.\mvnw test
+```
+
+## Stop Everything
+
+```bash
+docker compose down
+```
