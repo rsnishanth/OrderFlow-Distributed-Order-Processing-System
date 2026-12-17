@@ -116,11 +116,11 @@ First read queries PostgreSQL and populates Redis (`products::prod-bench-1`, JSO
 
 ## Redis Cache Benchmark (Phase 7)
 
-Local sequential benchmark (`100` warmup + `1,000` measured `GET /api/products/prod-bench-1` requests, concurrency `1`, single run per condition on the same machine) using `benchmarks/product-read-benchmark.ps1`:
+Local sequential benchmark (`100` warmup + `1,000` measured `GET /api/products/prod-bench-1` requests, concurrency `1`, three alternating before/after pairs, on one machine with the client and server co-located; numbers vary between runs) using `benchmarks/product-read-benchmark.ps1`:
 
-- **p50:** `3.264 ms` → `2.349 ms` (`-28.03%`)
-- **p95:** `5.923 ms` → `4.034 ms` (`-31.89%`)
-- **p99:** `9.661 ms` → `6.829 ms` (`-29.31%`)
-- **Throughput:** `264.19` → `374.19 req/s`
+- **p50:** cache OFF `3.264` to `4.099 ms`, cache ON `2.349` to `2.617 ms` (`-28.03%` to `-36.16%`)
+- **p95:** cache OFF `5.719` to `6.180 ms`, cache ON `4.034` to `4.647 ms` (`-24.81%` to `-31.89%`)
+- **p99:** cache OFF `8.095` to `9.661 ms`, cache ON `6.050` to `6.829 ms` (`-24.31%` to `-29.31%`)
+- **Throughput:** cache OFF `230.92` to `264.19 req/s`, cache ON `353.99` to `374.19 req/s` (`+41.64%` to `+53.30%`)
 
 Full environment details, commands, percentile tables, and raw output: [benchmarks/phase7-redis-cache-results.md](benchmarks/phase7-redis-cache-results.md).
