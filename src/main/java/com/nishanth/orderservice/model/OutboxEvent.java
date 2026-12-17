@@ -20,6 +20,8 @@ import java.util.UUID;
 public class OutboxEvent {
 
     public static final String EVENT_TYPE_ORDER_CREATED = "OrderCreated";
+    public static final String EVENT_TYPE_INVENTORY_RESERVED = "InventoryReserved";
+    public static final String EVENT_TYPE_INVENTORY_RESERVATION_FAILED = "InventoryReservationFailed";
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

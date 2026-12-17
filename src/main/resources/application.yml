@@ -27,6 +27,9 @@ app:
   kafka:
     topics:
       order-created: orders.created
+      inventory-results: inventory.results
+    consumer:
+      order-status-group-id: order-service
   outbox:
     poll-delay-ms: 1000
     scheduling-enabled: true
