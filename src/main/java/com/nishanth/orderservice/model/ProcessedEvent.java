@@ -3,14 +3,18 @@ package com.nishanth.orderservice.model;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.PostPersist;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import java.time.Instant;
 import java.util.UUID;
+import org.springframework.data.domain.Persistable;
 
 @Entity
 @Table(name = "processed_events")
-public class ProcessedEvent {
+public class ProcessedEvent implements Persistable<String> {
 
     @Id
     @Column(name = "event_id", nullable = false, updatable = false)
@@ -21,6 +25,9 @@ public class ProcessedEvent {
 
     @Column(name = "processed_at", nullable = false, updatable = false)
     private Instant processedAt;
+
+    @Transient
+    private boolean isNew = true;
 
     public ProcessedEvent() {
     }
@@ -40,6 +47,22 @@ public class ProcessedEvent {
         if (this.processedAt == null) {
             this.processedAt = Instant.now();
         }
+    }
+
+    @PostLoad
+    @PostPersist
+    void markNotNew() {
+        this.isNew = false;
+    }
+
+    @Override
+    public String getId() {
+        return eventId;
+    }
+
+    @Override
+    public boolean isNew() {
+        return isNew;
     }
 
     public String getEventId() {

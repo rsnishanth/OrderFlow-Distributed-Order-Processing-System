@@ -31,6 +31,7 @@ import org.springframework.kafka.core.KafkaOperations;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
 import org.springframework.kafka.listener.CommonErrorHandler;
+import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
 import org.springframework.kafka.listener.DefaultErrorHandler;
 import org.springframework.kafka.support.serializer.ErrorHandlingDeserializer;
@@ -176,6 +177,27 @@ class KafkaErrorHandlingConfiguration {
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(dltConsumerFactory);
         factory.setCommonErrorHandler(new DefaultErrorHandler(new FixedBackOff(0L, 0L)));
+        return factory;
+    }
+
+    @Bean("inventoryBatchListenerContainerFactory")
+    @ConditionalOnBean({ConsumerFactory.class, CommonErrorHandler.class})
+    public ConcurrentKafkaListenerContainerFactory<Object, Object> inventoryBatchListenerContainerFactory(
+            ConsumerFactory<?, ?> consumerFactory,
+            CommonErrorHandler kafkaErrorHandler,
+            @Value("${app.kafka.consumer.inventory-batch-max-poll-records:100}") int maxPollRecords) {
+        Map<String, Object> batchConsumerConfigs = new HashMap<>(consumerFactory.getConfigurationProperties());
+        batchConsumerConfigs.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, maxPollRecords);
+
+        DefaultKafkaConsumerFactory<Object, Object> batchConsumerFactory =
+                new DefaultKafkaConsumerFactory<>(batchConsumerConfigs);
+
+        ConcurrentKafkaListenerContainerFactory<Object, Object> factory =
+                new ConcurrentKafkaListenerContainerFactory<>();
+        factory.setConsumerFactory(batchConsumerFactory);
+        factory.setBatchListener(true);
+        factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.BATCH);
+        factory.setCommonErrorHandler(kafkaErrorHandler);
         return factory;
     }
 }

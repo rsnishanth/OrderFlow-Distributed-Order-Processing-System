@@ -9,6 +9,12 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
   data:
     redis:
       host: localhost
@@ -43,6 +49,7 @@ app:
     consumer:
       order-status-group-id: order-service
       dlt-group-id: orderflow-dlt-logger
+      inventory-batch-max-poll-records: 100
     retry:
       backoff-ms: 500
       max-attempts: 3

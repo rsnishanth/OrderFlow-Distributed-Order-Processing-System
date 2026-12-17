@@ -2,6 +2,8 @@ package com.nishanth.orderservice.repository;
 
 import com.nishanth.orderservice.model.ProcessedEvent;
 import java.time.Instant;
+import java.util.Collection;
+import java.util.Set;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -23,4 +25,7 @@ public interface ProcessedEventRepository extends JpaRepository<ProcessedEvent, 
             @Param("eventType") String eventType,
             @Param("processedAt") Instant processedAt
     );
+
+    @Query("select p.eventId from ProcessedEvent p where p.eventId in :eventIds")
+    Set<String> findExistingEventIds(@Param("eventIds") Collection<String> eventIds);
 }
