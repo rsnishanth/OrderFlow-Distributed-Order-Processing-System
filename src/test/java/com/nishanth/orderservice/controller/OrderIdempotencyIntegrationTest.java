@@ -9,7 +9,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nishanth.orderservice.dto.CreateOrderRequest;
 import com.nishanth.orderservice.dto.OrderResponse;
 import com.nishanth.orderservice.event.OrderEventProducer;
+import com.nishanth.orderservice.model.OutboxEvent;
 import com.nishanth.orderservice.repository.OrderRepository;
+import com.nishanth.orderservice.repository.OutboxRepository;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -50,6 +52,9 @@ class OrderIdempotencyIntegrationTest {
     private OrderRepository orderRepository;
 
     @Autowired
+    private OutboxRepository outboxRepository;
+
+    @Autowired
     private JdbcTemplate jdbcTemplate;
 
     @MockitoBean
@@ -57,11 +62,13 @@ class OrderIdempotencyIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        outboxRepository.deleteAll();
         orderRepository.deleteAll();
     }
 
     @AfterEach
     void tearDown() {
+        outboxRepository.deleteAll();
         orderRepository.deleteAll();
     }
 
@@ -114,6 +121,12 @@ class OrderIdempotencyIntegrationTest {
         );
         assertThat(totalRows).isEqualTo(1L);
         assertThat(matchingRows).isEqualTo(1L);
+
+        List<OutboxEvent> outboxEvents = outboxRepository.findByAggregateId(firstOrder.id().toString());
+        assertThat(outboxRepository.count()).isEqualTo(1L);
+        assertThat(outboxEvents).hasSize(1);
+        assertThat(outboxEvents.get(0).getEventType()).isEqualTo(OutboxEvent.EVENT_TYPE_ORDER_CREATED);
+        assertThat(outboxEvents.get(0).getPublishedAt()).isNull();
     }
 
     @Test
@@ -180,5 +193,10 @@ class OrderIdempotencyIntegrationTest {
 
         Long totalRows = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM orders", Long.class);
         assertThat(totalRows).isEqualTo(1L);
+
+        List<OutboxEvent> outboxEvents = outboxRepository.findByAggregateId(returnedIds.get(0).toString());
+        assertThat(outboxRepository.count()).isEqualTo(1L);
+        assertThat(outboxEvents).hasSize(1);
+        assertThat(outboxEvents.get(0).getPublishedAt()).isNull();
     }
 }

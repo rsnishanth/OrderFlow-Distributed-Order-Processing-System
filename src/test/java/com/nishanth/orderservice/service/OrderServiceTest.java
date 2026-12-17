@@ -7,20 +7,22 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nishanth.orderservice.dto.CreateOrderRequest;
 import com.nishanth.orderservice.dto.OrderResponse;
 import com.nishanth.orderservice.event.OrderCreatedEvent;
-import com.nishanth.orderservice.event.OrderEventProducer;
 import com.nishanth.orderservice.exception.OrderNotFoundException;
 import com.nishanth.orderservice.model.Order;
 import com.nishanth.orderservice.model.OrderStatus;
+import com.nishanth.orderservice.model.OutboxEvent;
 import com.nishanth.orderservice.repository.OrderRepository;
+import com.nishanth.orderservice.repository.OutboxRepository;
 import java.util.Optional;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -33,17 +35,25 @@ class OrderServiceTest {
     private OrderRepository orderRepository;
 
     @Mock
-    private OrderEventProducer orderEventProducer;
+    private OutboxRepository outboxRepository;
 
-    @InjectMocks
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
     private OrderService orderService;
 
+    @BeforeEach
+    void setUp() {
+        OrderPersistenceService orderPersistenceService =
+                new OrderPersistenceService(orderRepository, outboxRepository, objectMapper);
+        orderService = new OrderService(orderRepository, orderPersistenceService);
+    }
+
     @Test
-    void createOrder_savesWithPendingStatusAndReturnsCreatedResult() {
+    void createOrder_savesOrderAndOutboxEventWithPendingStatus() throws Exception {
         UUID generatedId = UUID.randomUUID();
         String idempotencyKey = "idem-key-1";
         when(orderRepository.findByIdempotencyKey(idempotencyKey)).thenReturn(Optional.empty());
-        when(orderRepository.save(any(Order.class))).thenAnswer(invocation -> {
+        when(orderRepository.saveAndFlush(any(Order.class))).thenAnswer(invocation -> {
             Order order = invocation.getArgument(0);
             ReflectionTestUtils.setField(order, "id", generatedId);
             return order;
@@ -53,7 +63,7 @@ class OrderServiceTest {
         OrderService.CreateOrderResult result = orderService.createOrder(request, idempotencyKey);
 
         ArgumentCaptor<Order> orderCaptor = ArgumentCaptor.forClass(Order.class);
-        verify(orderRepository).save(orderCaptor.capture());
+        verify(orderRepository).saveAndFlush(orderCaptor.capture());
         Order savedEntity = orderCaptor.getValue();
 
         assertThat(savedEntity.getCustomerId()).isEqualTo("cust-1");
@@ -62,13 +72,18 @@ class OrderServiceTest {
         assertThat(savedEntity.getIdempotencyKey()).isEqualTo(idempotencyKey);
         assertThat(savedEntity.getStatus()).isEqualTo(OrderStatus.PENDING);
 
-        ArgumentCaptor<OrderCreatedEvent> eventCaptor = ArgumentCaptor.forClass(OrderCreatedEvent.class);
-        verify(orderEventProducer).publishOrderCreated(eventCaptor.capture());
-        OrderCreatedEvent publishedEvent = eventCaptor.getValue();
-        assertThat(publishedEvent.orderId()).isEqualTo(generatedId);
-        assertThat(publishedEvent.productId()).isEqualTo("prod-1");
-        assertThat(publishedEvent.quantity()).isEqualTo(4);
-        assertThat(publishedEvent.idempotencyKey()).isEqualTo(idempotencyKey);
+        ArgumentCaptor<OutboxEvent> outboxCaptor = ArgumentCaptor.forClass(OutboxEvent.class);
+        verify(outboxRepository).save(outboxCaptor.capture());
+        OutboxEvent outboxEvent = outboxCaptor.getValue();
+        assertThat(outboxEvent.getAggregateId()).isEqualTo(generatedId.toString());
+        assertThat(outboxEvent.getEventType()).isEqualTo(OutboxEvent.EVENT_TYPE_ORDER_CREATED);
+        assertThat(outboxEvent.getPublishedAt()).isNull();
+
+        OrderCreatedEvent payloadEvent = objectMapper.readValue(outboxEvent.getPayload(), OrderCreatedEvent.class);
+        assertThat(payloadEvent.orderId()).isEqualTo(generatedId);
+        assertThat(payloadEvent.productId()).isEqualTo("prod-1");
+        assertThat(payloadEvent.quantity()).isEqualTo(4);
+        assertThat(payloadEvent.idempotencyKey()).isEqualTo(idempotencyKey);
 
         assertThat(result.created()).isTrue();
         OrderResponse response = result.order();
@@ -91,8 +106,8 @@ class OrderServiceTest {
         CreateOrderRequest request = new CreateOrderRequest("cust-1", "prod-1", 4);
         OrderService.CreateOrderResult result = orderService.createOrder(request, idempotencyKey);
 
-        verify(orderRepository, never()).save(any(Order.class));
-        verify(orderEventProducer, never()).publishOrderCreated(any(OrderCreatedEvent.class));
+        verify(orderRepository, never()).saveAndFlush(any(Order.class));
+        verify(outboxRepository, never()).save(any(OutboxEvent.class));
         assertThat(result.created()).isFalse();
         assertThat(result.order().id()).isEqualTo(existingId);
         assertThat(result.order().customerId()).isEqualTo("cust-1");
@@ -102,7 +117,7 @@ class OrderServiceTest {
     }
 
     @Test
-    void createOrder_whenUniqueConstraintRaces_reloadsAndReturnsExistingOrder() {
+    void createOrder_whenUniqueConstraintRaces_reloadsAndWritesNoOutboxEvent() {
         UUID existingId = UUID.randomUUID();
         String idempotencyKey = "idem-key-race";
         Order existingOrder = new Order("cust-1", "prod-1", 4, idempotencyKey);
@@ -111,13 +126,13 @@ class OrderServiceTest {
         when(orderRepository.findByIdempotencyKey(idempotencyKey))
                 .thenReturn(Optional.empty())
                 .thenReturn(Optional.of(existingOrder));
-        when(orderRepository.save(any(Order.class)))
+        when(orderRepository.saveAndFlush(any(Order.class)))
                 .thenThrow(new DataIntegrityViolationException("duplicate key"));
 
         CreateOrderRequest request = new CreateOrderRequest("cust-1", "prod-1", 4);
         OrderService.CreateOrderResult result = orderService.createOrder(request, idempotencyKey);
 
-        verify(orderEventProducer, never()).publishOrderCreated(any(OrderCreatedEvent.class));
+        verify(outboxRepository, never()).save(any(OutboxEvent.class));
         assertThat(result.created()).isFalse();
         assertThat(result.order().id()).isEqualTo(existingId);
     }

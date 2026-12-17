@@ -9,8 +9,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nishanth.orderservice.dto.CreateOrderRequest;
 import com.nishanth.orderservice.dto.OrderResponse;
 import com.nishanth.orderservice.model.Inventory;
+import com.nishanth.orderservice.model.OutboxEvent;
+import com.nishanth.orderservice.model.ProcessedEvent;
 import com.nishanth.orderservice.repository.InventoryRepository;
 import com.nishanth.orderservice.repository.OrderRepository;
+import com.nishanth.orderservice.repository.OutboxRepository;
+import com.nishanth.orderservice.repository.ProcessedEventRepository;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,11 +36,17 @@ import org.springframework.http.MediaType;
 import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
 import org.springframework.kafka.core.KafkaAdmin;
 import org.springframework.kafka.listener.MessageListenerContainer;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-@SpringBootTest(properties = "spring.autoconfigure.exclude=")
+@SpringBootTest(properties = {
+        "spring.autoconfigure.exclude=",
+        "app.outbox.scheduling-enabled=true",
+        "app.outbox.poll-delay-ms=250"
+})
 @AutoConfigureMockMvc
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class OrderKafkaIntegrationTest {
 
     private static final Duration POLL_TIMEOUT = Duration.ofSeconds(10);
@@ -56,7 +66,13 @@ class OrderKafkaIntegrationTest {
     private OrderRepository orderRepository;
 
     @Autowired
+    private OutboxRepository outboxRepository;
+
+    @Autowired
     private InventoryRepository inventoryRepository;
+
+    @Autowired
+    private ProcessedEventRepository processedEventRepository;
 
     @Autowired
     private KafkaAdmin kafkaAdmin;
@@ -81,6 +97,11 @@ class OrderKafkaIntegrationTest {
     @AfterEach
     void tearDown() {
         for (UUID orderId : createdOrderIds) {
+            outboxRepository.deleteAll(outboxRepository.findByAggregateId(orderId.toString()));
+            String processedEventId = ProcessedEvent.orderCreatedEventId(orderId);
+            if (processedEventRepository.existsById(processedEventId)) {
+                processedEventRepository.deleteById(processedEventId);
+            }
             if (orderRepository.existsById(orderId)) {
                 orderRepository.deleteById(orderId);
             }
@@ -106,6 +127,11 @@ class OrderKafkaIntegrationTest {
 
         Inventory updated = inventoryRepository.findById(productId).orElseThrow();
         assertThat(updated.getAvailableQuantity()).isEqualTo(7);
+
+        List<OutboxEvent> outboxEvents = outboxRepository.findByAggregateId(response.id().toString());
+        assertThat(outboxEvents).hasSize(1);
+        assertThat(outboxEvents.get(0).getPublishedAt()).isNotNull();
+        assertThat(processedEventRepository.existsById(ProcessedEvent.orderCreatedEventId(response.id()))).isTrue();
     }
 
     @Test
