@@ -27,3 +27,6 @@ app:
   kafka:
     topics:
       order-created: orders.created
+  outbox:
+    poll-delay-ms: 1000
+    scheduling-enabled: true
